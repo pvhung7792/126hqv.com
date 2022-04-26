@@ -7,7 +7,7 @@
     <title><?php echo $page_title ?></title>
     <?php include 'includes_top.php';?>
 </head>
-<body>
+<body class="sidebar-mini">
     
 <?php
     if($this->session->userdata('is_login') == 1):

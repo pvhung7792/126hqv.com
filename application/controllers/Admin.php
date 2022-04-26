@@ -29,8 +29,71 @@ class Admin extends CI_Controller {
         $this->load->view('index', $page_data);
     }
 
-    public function user()
-    {
-        $this->admin_model->get_all_user();
+    public function user($action = '', $user_id = '')
+    {   
+        if($action == 'add'){
+            $this->admin_model->add_user();
+            redirect('admin/user', 'refresh');
+        }elseif($action == 'edit'){
+            $this->admin_model->edit_user($user_id);
+            redirect('admin/user', 'refresh');
+        }elseif($action == 'delete'){
+            $this->admin_model->delete_user($user_id);
+            redirect('admin/user', 'refresh');
+        }
+        $users = $this->admin_model->get_all_user()->result_array();
+        $page_data['users'] = $users;
+        $page_data['page_title'] = 'user';
+        $page_data['page_name'] = 'user';
+        $this->load->view('index', $page_data);
     }
+
+    public function user_form($action = '', $user_id = '')
+    {
+        if($action == 'create'){
+            $page_data['page_name'] = 'user_add';
+            $page_data['page_title'] = 'user_add';
+            $this->load->view('index', $page_data);
+        }elseif($action == 'update'){
+            $page_data['user_info'] = $this->admin_model->get_user_by_id($user_id)->row_array();
+            $page_data['page_name'] = 'user_edit';
+            $page_data['page_title'] = 'user_edit';
+            $this->load->view('index', $page_data);
+        }
+    }
+
+    public function room($action = '', $room_id = '')
+    {
+        if($action == 'add'){
+            $this->admin_model->add_room();
+            redirect('admin/room', 'refresh');
+        }elseif($action == 'edit'){
+            $this->admin_model->edit_room($room_id);
+            redirect('admin/room', 'refresh');
+        }elseif($action == 'delete'){
+            $this->admin_model->delete_room($room_id);
+            redirect('admin/room', 'refresh');
+        }
+        $rooms = $this->admin_model->get_all_room()->result_array();
+        $page_data['rooms'] = $rooms;
+        $page_data['page_title'] = 'room';
+        $page_data['page_name'] = 'room';
+        $this->load->view('index', $page_data);
+    }
+
+    public function room_form($action = '', $room_id = '')
+    {
+        if($action == 'create'){
+            $page_data['page_name'] = 'room_add';
+            $page_data['page_title'] = 'room_add';
+            $this->load->view('index', $page_data);
+        }elseif($action == 'update'){
+            $page_data['room'] = $this->admin_model->get_room_by_id($room_id)->row_array();
+            $page_data['page_name'] = 'room_edit';
+            $page_data['page_title'] = 'room_edit';
+            $this->load->view('index', $page_data);
+        }
+    }
+
+
 }

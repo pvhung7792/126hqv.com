@@ -14,11 +14,11 @@ class Login_model extends CI_Model
 
     public function validate_user()
     {
-        $auth = array(
-            'phone' => $this->input->post('phone'),
-            'password' => $this->input->post('password')
+        $credentials = array(
+            'phone' => html_escape($this->input->post('phone')),
+            'password' => sha1(html_escape($this->input->post('password')))
         );
-        $user = $this->db->get_where('users', $auth);
+        $user = $this->db->get_where('users', $credentials);
         if($user->num_rows() > 0) {
             return $user->row_array();
         }else{
