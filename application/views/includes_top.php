@@ -24,4 +24,5 @@
   <link rel="stylesheet" href="<?php echo base_url('assets/datatables-responsive/css/responsive.bootstrap4.min.css') ?>">
   <link rel="stylesheet" href="<?php echo base_url('assets/datatables-buttons/css/buttons.bootstrap4.min.css') ?>">
   <!-- Theme style -->
+  <link rel="stylesheet" href="<?php echo base_url('assets/toastr/toastr.min.css') ?>">
   

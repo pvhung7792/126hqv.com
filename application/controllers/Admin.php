@@ -12,9 +12,12 @@ class Admin extends CI_Controller {
         /*cache control*/
         $this->output->set_header('Cache-Control: no-store, no-cache, must-revalidate, post-check=0, pre-check=0');
         $this->output->set_header('Pragma: no-cache');
-		if($this->session->userdata('is_login') != 1  || $this->session->userdata('user_role') != 1){
-			redirect('login');
+		if($this->session->userdata('is_login') != 1 ){
+			redirect('home');
 		}
+        if($this->session->userdata('user_role') != 1){
+            redirect('home/logout');
+        }
     }
 
 	public function index()
@@ -39,6 +42,11 @@ class Admin extends CI_Controller {
             redirect('admin/user', 'refresh');
         }elseif($action == 'delete'){
             $this->admin_model->delete_user($user_id);
+            $this->session->set_flashdata('success', 'xóa thành công!');
+            redirect('admin/user', 'refresh');
+        }elseif($action == 'password'){
+            $this->admin_model->change_password($user_id);
+            $this->session->set_flashdata('success', 'đổi mật khẩu thành công!');
             redirect('admin/user', 'refresh');
         }
         $users = $this->admin_model->get_all_user()->result_array();
@@ -58,6 +66,16 @@ class Admin extends CI_Controller {
             $page_data['user_info'] = $this->admin_model->get_user_by_id($user_id)->row_array();
             $page_data['page_name'] = 'user_edit';
             $page_data['page_title'] = 'user_edit';
+            $this->load->view('index', $page_data);
+        }elseif($action == 'profile'){
+            $page_data['user_info'] = $this->admin_model->get_user_by_id($user_id)->row_array();
+            $page_data['page_name'] = 'user_profile';
+            $page_data['page_title'] = 'user_profile';
+            $this->load->view('index', $page_data);
+        }elseif($action == 'password'){
+            $page_data['user_info'] = $this->admin_model->get_user_by_id($user_id)->row_array();
+            $page_data['page_name'] = 'password';
+            $page_data['page_title'] = 'password';
             $this->load->view('index', $page_data);
         }
     }

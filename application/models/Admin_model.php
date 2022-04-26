@@ -46,11 +46,17 @@ class Admin_model extends CI_Model
     {   
         $this->db->select('users.*, rooms.name as room_name')->from('users')->join('rooms', 'users.room_id = rooms.id');
         $this->db->where('users.role_id', 2);
+        $this->db->where('users.is_delete', 0);
         return $this->db->get();
     }
 
     function add_user()
     {
+        $validate = $this->check_duplicate();
+        if(!$validate){
+            $this->session->set_flashdata('error', 'số điện thoại đã tồn tại');
+            redirect('admin/user_form/create', 'refresh');
+        }
         $data['name'] = html_escape($this->input->post('name'));
         $data['email'] = html_escape($this->input->post('email'));
         $data['id_number'] = html_escape($this->input->post('id_number'));
@@ -60,10 +66,16 @@ class Admin_model extends CI_Model
         $data['password'] = sha1(html_escape($this->input->post('password')));
 
         $this->db->insert('users', $data);
+        $this->session->set_flashdata('success', 'thêm mới thành công!');
     }
 
     function edit_user($user_id)
     {
+        $validate = $this->check_duplicate($user_id);
+        if(!$validate){
+            $this->session->set_flashdata('error', 'số điện thoại đã tồn tại');
+            redirect('admin/user_form/update/'.$user_id, 'refresh');
+        }
         $data['name'] = html_escape($this->input->post('name'));
         $data['email'] = html_escape($this->input->post('email'));
         $data['id_number'] = html_escape($this->input->post('id_number'));
@@ -72,12 +84,35 @@ class Admin_model extends CI_Model
 
         $this->db->where('id', $user_id);
         $this->db->update('users', $data);
+        $this->session->set_flashdata('success', 'cập nhật thành công!');
+    }
+
+    function check_duplicate($user_id = '')
+    {
+        $data = array(
+            'phone' => html_escape($this->input->post('phone'))
+        );
+        if($user_id){
+            $this->db->where('id !=', $user_id);
+        }
+        $user = $this->db->get_where('users', $data);
+        if($user->num_rows() > 0){
+            return false;
+        }
+        return true;
     }
 
     function delete_user($user_id)
     {
         $this->db->where('id', $user_id);
-        $this->db->delete('users');
+        $this->db->update('users', array('is_delete' => 1));
+    }
+
+    function change_password($user_id)
+    {
+        $data['password'] = sha1(html_escape($this->input->post('password')));;
+        $this->db->where('id', $user_id);
+        $this->db->update('users', $data);
     }
 
     function get_user_by_id($user_id)

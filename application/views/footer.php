@@ -53,7 +53,7 @@
 <script src="<?php echo base_url('assets/datatables-buttons/js/buttons.html5.min.js') ?>"></script>
 <script src="<?php echo base_url('assets/datatables-buttons/js/buttons.print.min.js') ?>"></script>
 <script src="<?php echo base_url('assets/datatables-buttons/js/buttons.colVis.min.js') ?>"></script>
-
+<script src="<?php echo base_url('assets/toastr/toastr.min.js') ?>"></script>
 <script>
   $(function () {
     $("#example1").DataTable({
@@ -88,3 +88,15 @@
         </div>
     </div>
 </div>
+
+<?php if($this->session->flashdata('error') != ''): ?>
+<script>
+    toastr.error('<?php echo $this->session->flashdata('error'); ?>')
+</script>
+<?php endif; ?>
+
+<?php if($this->session->flashdata('success') != ''): ?>
+<script>
+    toastr.success('<?php echo $this->session->flashdata('success'); ?>')
+</script>
+<?php endif; ?>

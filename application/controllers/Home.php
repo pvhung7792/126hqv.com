@@ -63,6 +63,5 @@ class Home extends CI_Controller {
 		}elseif($user['role_id'] == 2){
 			redirect('user', 'refresh');
 		}
-	
 	}
 }

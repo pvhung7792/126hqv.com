@@ -26,17 +26,13 @@
         </form>
 
         <!-- Remind Passowrd -->
-        <div id="formFooter">
-          <a class="underlineHover" href="<?php echo base_url('login/forgot_password') ?>">Quên mật khẩu</a>
-        </div>
-
       </div>
     </div>
   </div>
 
-<script src="<?php echo base_url() . 'assets/js/main.js'; ?>"></script>
-<script src="<?php echo base_url() . 'assets/js/custom.js'; ?>"></script>
+<script src="<?php echo base_url('assets/jquery/jquery.min.js') ?>"></script>
 <script src="<?php echo base_url() . 'assets/js/toastr.min.js'; ?>"></script>
+<script src="<?php echo base_url('assets/sweetalert2/sweetalert2.min.js') ?>"></script>
 
 <?php if ($this->session->flashdata('flash_message') != "") : ?>
 

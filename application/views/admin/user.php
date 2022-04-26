@@ -44,7 +44,7 @@
                     <?php foreach($users as $key => $user): ?>
                         <tr>
                             <td><?php echo $key + 1; ?></td>
-                            <td><?php echo $user['name']; ?></td>
+                            <td><a href="<?php echo base_url('admin/user_form/profile/'.$user['id']); ?>"><?php echo $user['name']; ?></a></td>
                             <td><?php echo $user['room_name']; ?></td>
                             <td><?php echo $user['phone']; ?></td>
                             <td>
