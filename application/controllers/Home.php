@@ -44,7 +44,7 @@ class Home extends CI_Controller {
 	{
 		$this->session->unset_userdata('user_role');
 		$this->session->unset_userdata('is_login');
-		$this->login();
+		redirect('home', 'refresh');
 	}
 
 	public function validate()
@@ -56,6 +56,7 @@ class Home extends CI_Controller {
 		}
 		$this->session->set_flashdata('flash_message', 'đăng nhập thành công');
 		$this->session->set_userdata('is_login', 1);
+		$this->session->set_userdata('user_id', $user['id']);
 		$this->session->set_userdata('user_role', $user['role_id']);
 		if($user['role_id'] == 1){
 			redirect('admin', 'refresh');

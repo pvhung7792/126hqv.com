@@ -1,3 +1,4 @@
+<?php $user = $this->db->get_where('users', array('id' => $this->session->userdata('user_id')))->row_array(); ?>
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
     <a href="index3.html" class="brand-link">
@@ -13,7 +14,7 @@
           <img src="<?php echo base_url('assets/dist/img/avatar5.png') ?>" class="img-circle elevation-2" alt="User Image">
         </div>
         <div class="info">
-          <a href="#" class="d-block">Alexander Pierce</a>
+          <a href="#" class="d-block"><?php echo $user['email'] ?></a>
         </div>
       </div>
 
