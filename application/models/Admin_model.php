@@ -43,6 +43,13 @@ class Admin_model extends CI_Model
     }
 
     function get_all_user()
+    {
+        $this->db->where('role_id', 2);
+        $this->db->where('is_delete', 0);
+        return $this->db->get('users');
+    }
+
+    function get_all_user_with_room()
     {   
         $this->db->select('users.*, rooms.name as room_name')->from('users')->join('rooms', 'users.room_id = rooms.id');
         $this->db->where('users.role_id', 2);
@@ -120,5 +127,37 @@ class Admin_model extends CI_Model
         $this->db->where('role_id', 2);
         $this->db->where('id', $user_id);
         return $this->db->get('users');
+    }
+
+    function get_all_contract()
+    {
+        $this->db->select('contracts.*, rooms.name as room_name')
+        ->from('contracts')
+        ->join('rooms', 'rooms.id = contracts.room_id');
+        return $this->db->get();
+    }
+
+    function add_contract()
+    {
+        $data = $this->input->post();
+        $this->db->insert('contracts', $data);
+    }
+
+    function delete_contract($contract_id)
+    {
+        $this->db->where('id', $contract_id);
+        $this->db->delete('contracts');
+    }
+
+    function edit_contract($contract_id)
+    {
+        $this->db->where('id', $contract_id);
+        $this->db->update('contracts', $data);
+    }
+
+    function get_contract_by_id($contract_id)
+    {
+        $this->db->where('id', $contract_id);
+        return $this->db->get('contracts');
     }
 }

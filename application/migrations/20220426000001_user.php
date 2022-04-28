@@ -26,6 +26,9 @@ class Migration_User extends CI_Migration
             'note' => array(
                 'type' => 'text'
             ),
+            'note' => array(
+                'type' => 'text'
+            ),
             'date_start' => array(
                 'type' => 'datetime',
                 'null' => TRUE

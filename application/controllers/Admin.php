@@ -49,7 +49,7 @@ class Admin extends CI_Controller {
             $this->session->set_flashdata('success', 'đổi mật khẩu thành công!');
             redirect('admin/user', 'refresh');
         }
-        $users = $this->admin_model->get_all_user()->result_array();
+        $users = $this->admin_model->get_all_user_with_room()->result_array();
         $page_data['users'] = $users;
         $page_data['page_title'] = 'user';
         $page_data['page_name'] = 'user';
@@ -113,5 +113,39 @@ class Admin extends CI_Controller {
         }
     }
 
+    public function contract($action = '', $contract_id = '')
+    {
+        if($action == 'add'){
+            $this->admin_model->add_contract();
+            redirect('admin/contract', 'refresh');
+        }elseif($action == 'edit'){
+            $this->admin_model->edit_contract($contract_id);
+            redirect('admin/contract', 'refresh');
+        }elseif($action == 'delete'){
+            $this->admin_model->delete_contract($contract_id);
+            redirect('admin/contract', 'refresh');
+        }
+        $contracts = $this->admin_model->get_all_contract()->result_array();
+        $page_data['contracts'] = $contracts;
+        $page_data['page_title'] = 'contract';
+        $page_data['page_name'] = 'contract';
+        $this->load->view('index', $page_data);
+    }
 
+    public function contract_form($action = '', $contract_id = '')
+    {
+        if($action == 'create'){
+            
+            $page_data['rooms'] = $this->admin_model->get_all_room()->result_array();
+            $page_data['page_name'] = 'contract_add';
+            $page_data['page_title'] = 'contract_add';
+            $this->load->view('index', $page_data);
+        }elseif($action == 'update'){
+            $page_data['rooms'] = $this->admin_model->get_all_room()->result_array();
+            $page_data['contract'] = $this->admin_model->get_contract_by_id($contract_id)->row_array();
+            $page_data['page_name'] = 'contract_edit';
+            $page_data['page_title'] = 'contract_edit';
+            $this->load->view('index', $page_data);
+        }
+    }
 }

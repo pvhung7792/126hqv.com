@@ -23,28 +23,34 @@
         <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
           <li class="nav-item">
             <a href="<?php echo base_url('admin/room') ?>" class="nav-link">
-              <i class="nav-icon far fa-calendar-alt"></i>
+              <i class="nav-icon fa fa-house-user"></i>
               <p>
                 Phòng
-                <span class="badge badge-info right">2</span>
+                <span class="badge badge-info right">11</span>
               </p>
             </a>
           </li>
           <li class="nav-item">
             <a href="<?php echo base_url('admin/user') ?>" class="nav-link">
-              <i class="nav-icon far fa-calendar-alt"></i>
+              <i class="nav-icon fa fa-user"></i>
               <p>
                 Người dùng
-                <span class="badge badge-info right">2</span>
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="<?php echo base_url('admin/contract') ?>" class="nav-link">
+              <i class="nav-icon fa fa-file-contract"></i>
+              <p>
+                Hợp đồng
               </p>
             </a>
           </li>
           <li class="nav-item">
             <a href="pages/calendar.html" class="nav-link">
-              <i class="nav-icon far fa-calendar-alt"></i>
+              <i class="nav-icon fa fa-cog"></i>
               <p>
                 Cài đặt
-                <span class="badge badge-info right">2</span>
               </p>
             </a>
           </li>
