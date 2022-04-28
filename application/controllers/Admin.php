@@ -32,6 +32,17 @@ class Admin extends CI_Controller {
         $this->load->view('index', $page_data);
     }
 
+    public function settings($action = '')
+    {
+        if($action == 'edit'){
+            $this->admin_model->edit_settings();
+            redirect('admin/settings', 'refresh');
+        }
+        $page_data['page_title'] = 'settings';
+        $page_data['page_name'] = 'settings';
+        $this->load->view('index', $page_data);
+    }
+
     public function user($action = '', $user_id = '')
     {   
         if($action == 'add'){
@@ -135,7 +146,6 @@ class Admin extends CI_Controller {
     public function contract_form($action = '', $contract_id = '')
     {
         if($action == 'create'){
-            
             $page_data['rooms'] = $this->admin_model->get_all_room()->result_array();
             $page_data['page_name'] = 'contract_add';
             $page_data['page_title'] = 'contract_add';
@@ -145,6 +155,76 @@ class Admin extends CI_Controller {
             $page_data['contract'] = $this->admin_model->get_contract_by_id($contract_id)->row_array();
             $page_data['page_name'] = 'contract_edit';
             $page_data['page_title'] = 'contract_edit';
+            $this->load->view('index', $page_data);
+        }
+    }
+
+    public function electrical($action = '')
+    {
+        if($action == 'add'){
+            $this->admin_model->add_electrical();
+            redirect('admin/electrical', 'refresh');
+        }elseif($action == 'edit'){
+            $this->admin_model->edit_electrical();
+            redirect('admin/electrical', 'refresh');
+        }
+        $electrical_list = $this->admin_model->get_electrical_month()->result_array();
+        // echo "<pre>";
+        // print_r($electrical_list);die;
+        $page_data['electrical_list'] = $electrical_list;
+        $page_data['page_name'] = 'electrical';
+        $page_data['page_title'] = 'electrical';
+        $this->load->view('index', $page_data);
+    }
+
+    public function electrical_form($action = '', $month = '', $year = '')
+    {
+        if($action == 'create'){
+            $page_data['rooms'] = $this->admin_model->get_all_room()->result_array();
+            $page_data['page_name'] = 'electrical_add';
+            $page_data['page_title'] = 'electrical_add';
+            $this->load->view('index', $page_data);
+        }elseif($action == 'update'){
+            $page_data['month'] = $month;
+            $page_data['year'] = $year;
+            $page_data['rooms'] = $this->admin_model->get_room_electrical($month, $year)->result_array();
+            $page_data['page_name'] = 'electrical_edit';
+            $page_data['page_title'] = 'electrical_edit';
+            $this->load->view('index', $page_data);
+        }
+    }
+
+    public function water($action = '')
+    {
+        if($action == 'add'){
+            $this->admin_model->add_water();
+            redirect('admin/water', 'refresh');
+        }elseif($action == 'edit'){
+            $this->admin_model->edit_water();
+            redirect('admin/water', 'refresh');
+        }
+        $water_list = $this->admin_model->get_water_month()->result_array();
+        // echo "<pre>";
+        // print_r($water_list);die;
+        $page_data['water_list'] = $water_list;
+        $page_data['page_name'] = 'water';
+        $page_data['page_title'] = 'water';
+        $this->load->view('index', $page_data);
+    }
+
+    public function water_form($action = '', $month = '', $year = '')
+    {
+        if($action == 'create'){
+            $page_data['rooms'] = $this->admin_model->get_all_room()->result_array();
+            $page_data['page_name'] = 'water_add';
+            $page_data['page_title'] = 'water_add';
+            $this->load->view('index', $page_data);
+        }elseif($action == 'update'){
+            $page_data['month'] = $month;
+            $page_data['year'] = $year;
+            $page_data['rooms'] = $this->admin_model->get_room_water($month, $year)->result_array();
+            $page_data['page_name'] = 'water_edit';
+            $page_data['page_title'] = 'water_edit';
             $this->load->view('index', $page_data);
         }
     }

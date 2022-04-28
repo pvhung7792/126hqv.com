@@ -58,7 +58,46 @@
   $(function () {
     $("#example1").DataTable({
       "responsive": true, "lengthChange": false, "autoWidth": false,
-      "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
+      "buttons": [
+        {
+          extend: 'copy',
+          exportOptions: {
+              columns: "thead th:not(.noExport)"
+          }
+        },
+        {
+          extend: 'csv',
+          exportOptions: {
+              columns: "thead th:not(.noExport)"
+          },
+          charset: 'UTF-8',
+          fieldSeparator: ';'
+        },
+        {
+          extend: 'excel',
+          exportOptions: {
+              columns: "thead th:not(.noExport)"
+          }
+        },
+        {
+          extend: 'pdf',
+          exportOptions: {
+              columns: "thead th:not(.noExport)"
+          }
+        },
+        {
+          extend: 'print',
+          exportOptions: {
+              columns: "thead th:not(.noExport)"
+          }
+        },
+        {
+          extend: 'colvis',
+          exportOptions: {
+              columns: "thead th:not(.noExport)"
+          }
+        }
+      ]
     }).buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)');
   });
 </script>

@@ -30,7 +30,7 @@
               </div>
               <!-- /.card-header -->
               <!-- form start -->
-              <form action="<?php echo base_url('admin/contract/add') ?>" method="post">
+              <form action="<?php echo base_url('admin/contract/edit/'.$contract['id']) ?>" method="post">
                 <div class="card-body">
                   <div class="form-group">
                     <label for="room">Phòng</label>
@@ -44,7 +44,7 @@
                     <div class="col-md-6">
                       <div class="form-group">
                         <label for="price">Giá/tháng</label>
-                        <input type="number" class="form-control" name="price" id="price" value="<?php echo $contract['price'] ?>">
+                        <input type="number" class="form-control" name="price" id="price" value="<?php echo $contract['price'] ?>" required>
                       </div>
                     </div>
                     <div class="col-md-6">
@@ -63,6 +63,20 @@
                   <div class="form-group">
                     <label for="note">Ghi chú</label>
                     <textarea name="note" id="note" class="form-control" cols="30" rows="5" value="<?php echo $contract['note'] ?>"></textarea>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="electrical">Số điện</label>
+                        <input type="number" class="form-control" name="electrical" id="electrical" value="<?php echo $contract['electrical'] ?>" required>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="water">Số nước</label>
+                        <input type="number" class="form-control" name="water" id="water" value="<?php echo $contract['water'] ?>" required>
+                      </div>
+                    </div>
                   </div>
                   <div class="row">
                     <div class="col-md-6">

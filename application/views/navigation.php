@@ -47,7 +47,23 @@
             </a>
           </li>
           <li class="nav-item">
-            <a href="pages/calendar.html" class="nav-link">
+            <a href="<?php echo base_url('admin/electrical') ?>" class="nav-link">
+              <i class="nav-icon fa fa-bolt"></i>
+              <p>
+                Quản lý điện
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="<?php echo base_url('admin/water') ?>" class="nav-link">
+              <i class="nav-icon fa fa-water"></i>
+              <p>
+                Quản lý nước
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="<?php echo base_url('admin/settings') ?>" class="nav-link">
               <i class="nav-icon fa fa-cog"></i>
               <p>
                 Cài đặt

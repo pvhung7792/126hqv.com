@@ -36,14 +36,14 @@
                     <th>#</th>
                     <th>Tên</th>
                     <th>Tình trạng</th>
-                    <th>Hành động</th>
+                    <th class="noExport">Hành động</th>
                   </tr>
                   </thead>
                   <tbody>
                     <?php foreach($rooms as $key => $room): ?>
                         <tr>
                             <td><?php echo $key + 1; ?></td>
-                            <td><?php echo $room['name']; ?></td>
+                            <td><a href="<?php echo base_url('admin/room_form/update/' . $room['id']); ?>"><?php echo $room['name']; ?></a></td>
                             <td>
                                 <?php if($room['status'] == 0): ?>
                                     <span class="badge bg-danger">Còn trống</span>

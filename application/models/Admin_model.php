@@ -11,6 +11,17 @@ class Admin_model extends CI_Model
         $this->output->set_header('Cache-Control: no-store, no-cache, must-revalidate, post-check=0, pre-check=0');
         $this->output->set_header('Pragma: no-cache');
     }
+
+    function edit_settings()
+    {
+        $settings = $this->input->post();
+        foreach($settings as $name => $value){
+            $data['value'] = $value;
+            $this->db->where('name', $name);
+            $this->db->update('settings', $data);
+        }
+    }
+
     function get_all_room()
     {
         return $this->db->get('rooms');
@@ -133,24 +144,44 @@ class Admin_model extends CI_Model
     {
         $this->db->select('contracts.*, rooms.name as room_name')
         ->from('contracts')
-        ->join('rooms', 'rooms.id = contracts.room_id');
+        ->join('rooms', 'rooms.id = contracts.room_id')
+        ->where('contracts.status', 1);
         return $this->db->get();
     }
 
     function add_contract()
     {
+        $valid = $this->check_duplicate_room();
+        if(!$valid){
+            $this->session->set_flashdata('error', 'tạo hợp đồng thất bại!');
+            return;
+        }
         $data = $this->input->post();
         $this->db->insert('contracts', $data);
+
+        $room_id = $this->input->post('room_id');
+        $this->db->where('id', $room_id);
+        $this->db->update('rooms', array('status' => 1));
     }
 
     function delete_contract($contract_id)
     {
         $this->db->where('id', $contract_id);
-        $this->db->delete('contracts');
+        $this->db->update('contracts', array('status' => 0));
+
+        $room_id = get_contract_by_id($contract_id)->row('room_id');
+        $this->db->where('id', $room_id);
+        $this->db->update('rooms', array('status' => 0));
     }
 
     function edit_contract($contract_id)
     {
+        $valid = $this->check_duplicate_room(true ,$contract_id);
+        if(!$valid){
+            $this->session->set_flashdata('error', 'cập nhật thất bại!');
+            return;
+        }
+        $data = $this->input->post();
         $this->db->where('id', $contract_id);
         $this->db->update('contracts', $data);
     }
@@ -159,5 +190,132 @@ class Admin_model extends CI_Model
     {
         $this->db->where('id', $contract_id);
         return $this->db->get('contracts');
+    }
+
+    function check_duplicate_room($update = false, $contract_id = '')
+    {
+        $room_id = $this->input->post('room_id');
+        $this->db->where('status', 1)
+        ->where('room_id', $room_id);
+        if($update){
+            $this->db->where('id !=', $contract_id);
+        }
+        $contract = $this->db->get('contracts');
+        if($contract->num_rows() > 0){
+            return false;
+        }
+        return true;
+    }
+
+    function get_electrical_month()
+    {
+        $this->db->select('month, year');
+        $this->db->group_by('month'); 
+        $this->db->group_by('year'); 
+        $this->db->order_by('year', 'desc');
+        $this->db->order_by('month', 'desc');
+        return $this->db->get('electrical');
+    }
+
+    function add_electrical()
+    {
+        $valid = $this->check_duplicate_electrical();
+        // echo "<pre>";
+        // print_r($this->input->post());die;
+        if(!$valid){
+            return;
+        }
+        $data['month'] = $this->input->post('month');
+        $data['year'] = $this->input->post('year'); 
+        foreach($this->input->post('value') as $room_id => $value){
+            $data['room_id'] = $room_id;
+            $data['value'] = $value;
+            $this->db->insert('electrical', $data);
+        }
+    }
+
+    function edit_electrical()
+    {
+        foreach($this->input->post('value') as $id => $value){
+            $data['value'] = $value;
+            $this->db->where('id', $id);
+            $this->db->update('electrical', $data);
+        }
+    }
+
+    function check_duplicate_electrical()
+    {
+        $month = $this->input->post('month');
+        $year = $this->input->post('year');
+        $electrical = $this->db->where('month', $month)->where('year', $year)->get('electrical');
+        if($electrical->num_rows() > 0){
+            return false;
+        }
+        return true;
+    }
+
+    function get_room_electrical($month = '', $year = '')
+    {
+        $this->db->select('electrical.*, rooms.name')
+        ->from('electrical')
+        ->join('rooms', 'rooms.id = electrical.room_id');
+        $this->db->where('month', $month)->where('year', $year);
+        return $this->db->get();
+    }
+
+    function get_water_month()
+    {
+        $this->db->select('month, year');
+        $this->db->group_by('month'); 
+        $this->db->group_by('year'); 
+        $this->db->order_by('year', 'desc');
+        $this->db->order_by('month', 'desc');
+        return $this->db->get('water');
+    }
+
+    function add_water()
+    {
+        $valid = $this->check_duplicate_water();
+        // echo "<pre>";
+        // print_r($this->input->post());die;
+        if(!$valid){
+            return;
+        }
+        $data['month'] = $this->input->post('month');
+        $data['year'] = $this->input->post('year'); 
+        foreach($this->input->post('value') as $room_id => $value){
+            $data['room_id'] = $room_id;
+            $data['value'] = $value;
+            $this->db->insert('water', $data);
+        }
+    }
+
+    function edit_water()
+    {
+        foreach($this->input->post('value') as $id => $value){
+            $data['value'] = $value;
+            $this->db->where('id', $id);
+            $this->db->update('water', $data);
+        }
+    }
+
+    function check_duplicate_water()
+    {
+        $month = $this->input->post('month');
+        $year = $this->input->post('year');
+        $water = $this->db->where('month', $month)->where('year', $year)->get('water');
+        if($water->num_rows() > 0){
+            return false;
+        }
+        return true;
+    }
+
+    function get_room_water($month = '', $year = '')
+    {
+        $this->db->select('water.*, rooms.name')
+        ->from('water')
+        ->join('rooms', 'rooms.id = water.room_id');
+        $this->db->where('month', $month)->where('year', $year);
+        return $this->db->get();
     }
 }
