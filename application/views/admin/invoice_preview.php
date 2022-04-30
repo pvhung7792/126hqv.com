@@ -46,11 +46,74 @@
                             </div>
                         </div>
                     </div>
+                    <hr>
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="room_id">Phòng </label>
+                                <label for="room_id">Số phòng</label>
+                                <p><b><?php echo $this->admin_model->get_room_by_id($invoice_data['room_id'])->row('name') ?></b></p>
                                 <input type="number" class="form-control" name="room_id" id="room_id" value="<?php echo $invoice_data['room_id']; ?>" hidden>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="room">Tiền phòng</label>
+                                <p><b><?php echo format_price($invoice_data['room']) ?></b></p>
+                                <input type="number" class="form-control" name="room" id="room" value="<?php echo $invoice_data['room']; ?>" hidden>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="room_id">Số điện tháng trước</label>
+                                <p><b><?php echo $invoice_data['last_month_elec'] ?></b></p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="room_id">Số điện tháng này</label>
+                                <p><b><?php echo $invoice_data['this_month_elec'] ?></b></p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="room_id">Lượng điện sử dụng</label>
+                                <p><b><?php echo $invoice_data['this_month_elec'] - $invoice_data['last_month_elec'] ?></b></p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="room_id">Thành tiền</label>
+                                <p><b><?php echo format_price($invoice_data['electrical']) ?></b></p>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="room_id">Số nước tháng trước</label>
+                                <p><b><?php echo $invoice_data['last_month_water'] ?></b></p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="room_id">Số nước tháng này</label>
+                                <p><b><?php echo $invoice_data['this_month_water'] ?></b></p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="room_id">Lượng nước sử dụng</label>
+                                <p><b><?php echo $invoice_data['this_month_water'] - $invoice_data['last_month_water'] ?></b></p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="room_id">Thành tiền</label>
+                                <p><b><?php echo format_price($invoice_data['water']) ?></b></p>
                             </div>
                         </div>
                     </div>
@@ -58,7 +121,7 @@
                 <!-- /.card-body -->
 
                 <div class="card-footer">
-                  <button type="submit" class="btn btn-primary">Tạo</button>
+                  <button type="submit" class="btn btn-primary">Xác nhận</button>
                 </div>
               </form>
             </div>
