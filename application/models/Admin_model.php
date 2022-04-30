@@ -318,4 +318,117 @@ class Admin_model extends CI_Model
         $this->db->where('month', $month)->where('year', $year);
         return $this->db->get();
     }
+
+    function add_invoice($contract_id)
+    {   
+        $month = $this->input->post('month');
+        $year = $this->input->post('year');
+        if(!$this->check_duplicate_invoice($month, $year, $contract_id)){
+            $this->session->set_flashdata('error', 'Hóa đơn đã tồn tại ! Không thể tạo thêm');
+            return;
+        }
+        $room_id = $this->input->post('room_id');
+        if(!$this->check_water_electrical($month, $year, $room_id)){
+            $this->session->set_flashdata('error', 'Chưa có thông tin điện/nước !');
+            return;
+        }
+        $contract = $this->get_contract_by_id($contract_id)->row_array();
+        $start_date = $contract['date_start'];
+        $dateValue = strtotime($start_date);
+        $contract_year = date("Y", $dateValue); 
+        $contract_month = date("n", $dateValue);
+        if($year < $contract_year){
+            $this->session->set_flashdata('error', 'Thời gian không phù hợp!');
+            return;
+        }
+        if($year == $contract_year){
+            if($month < $contract_month){
+                $this->session->set_flashdata('error', 'Thời gian không phù hợp!');
+                return;
+            }
+        }
+        $invoice_nums = $this->db->where('contract_id', $contract_id)->get('invoices')->num_rows();
+        if($invoice_nums ==  0){
+            $last_month_elec = $contract['electrical'];
+            $last_month_water = $contract['water'];
+        }else{
+            $args = array(
+                'month' => $month - 1,
+                'year' => $year,
+                'room_id' => $contract['room_id']
+            );
+
+            if($month == 1){
+                $args['month'] = 12;
+                $args['year'] = $year - 1;
+            }
+            $last_month_elec = $this->db->get_where('electrical', $args)->row('value');
+            $last_month_water = $this->db->get_where('water', $args)->row('value');
+        }
+        $this_month_elec = $this->get_electrical_by_date_and_room($month, $year, $room_id)->row('value');
+        $this_month_water = $this->get_water_by_date_and_room($month, $year, $room_id)->row('value');
+        $invoice_data = array(
+            'month' => $month,
+            'year' => $year,
+            'room_id' => $room_id,
+            'contract_id' => $contract_id,
+            'room' => $contract['price'],
+            'last_month_elec' => $last_month_elec,
+            'last_month_water' => $last_month_water,
+            'this_month_elec' => $this_month_elec,
+            'this_month_water' => $this_month_water,
+            'electrical' => ($this_month_elec - $last_month_elec) * get_setting('electrical_price'),
+            'water' => ($this_month_water - $last_month_water) * get_setting('water_price')
+        );
+        return $invoice_data;
+    }
+    
+    function check_duplicate_invoice($month, $year, $contract_id)
+    {
+        $args = array(
+            'month' => $month,
+            'year' => $year,
+            'contract_id' => $contract_id
+        );
+        $num_row = $this->db->get_where('invoices', $args)->num_rows();
+        if($num_row > 0){
+            return false;
+        }
+        return true;
+    }
+
+    function check_water_electrical($month, $year, $room_id)
+    {
+        $args = array(
+            'month' => $month,
+            'year' => $year,
+            'room_id' => $room_id
+        );
+        $num_electrical = $this->db->get_where('electrical', $args)->num_rows();
+        $num_water = $this->db->get_where('electrical', $args)->num_rows();
+        if($num_electrical > 0 && $num_water > 0){
+            return true;
+        }
+        return false;
+    }
+
+    function get_electrical_by_date_and_room($month, $year, $room_id)
+    {
+        $args = array(
+            'month' => $month,
+            'year' => $year,
+            'room_id' => $room_id
+        );
+        return $this->db->get_where('electrical', $args);
+    }
+
+    function get_water_by_date_and_room($month, $year, $room_id)
+    {
+        $args = array(
+            'month' => $month,
+            'year' => $year,
+            'room_id' => $room_id
+        );
+        return $this->db->get_where('water', $args);
+    }
 }

@@ -159,6 +159,15 @@ class Admin extends CI_Controller {
         }
     }
 
+    public function contract_and_invoice($contract_id)
+    {
+        // $page_data['invoices'] = $this->admin_model->get_invoice($contract_id)->result_array();
+        $page_data['contract'] = $this->admin_model->get_contract_by_id($contract_id)->row_array();
+        $page_data['page_name'] = 'contract_info';
+        $page_data['page_title'] = 'contract_info';
+        $this->load->view('index', $page_data);
+    }
+
     public function electrical($action = '')
     {
         if($action == 'add'){
@@ -227,5 +236,50 @@ class Admin extends CI_Controller {
             $page_data['page_title'] = 'water_edit';
             $this->load->view('index', $page_data);
         }
+    }
+
+    public function invoice_form($action = '', $contract_id = '')
+    {
+        if($action == 'create'){
+            $contract = $this->admin_model->get_contract_by_id($contract_id)->row_array();
+            $page_data['room'] = $this->admin_model->get_room_by_id($contract['room_id'])->row_array();
+            $page_data['contract'] = $contract;
+            $page_data['page_name'] = 'invoice_add';
+            $page_data['page_title'] = 'invoice_add';
+            $this->load->view('index', $page_data);
+        }elseif($action == 'update'){
+            $page_data['rooms'] = $this->admin_model->get_room_water($month, $year)->result_array();
+            $page_data['page_name'] = 'invoice_update';
+            $page_data['page_title'] = 'invoice_update';
+            $this->load->view('index', $page_data);
+        }elseif($action == 'info'){
+            $page_data['rooms'] = $this->admin_model->get_room_water($month, $year)->result_array();
+            $page_data['page_name'] = 'invoice_info';
+            $page_data['page_title'] = 'invoice_info';
+            $this->load->view('index', $page_data);
+        }elseif($action == 'add'){
+            $page_data['invoice_data'] = $this->admin_model->add_invoice($contract_id);
+            $page_data['page_name'] = 'invoice_preview';
+            $page_data['page_title'] = 'invoice_preview';
+            $this->load->view('index', $page_data);
+        }
+    }
+
+    public function invoice($action = '', $contract_id = '')
+    {
+        if($action == 'add'){
+            $this->admin_model->add_invoice($contract_id);
+            redirect('admin/contract_and_invoice/'.$contract_id, 'refresh');
+        }elseif($action == 'edit'){
+            $this->admin_model->edit_invoice();
+            redirect('admin/invoice', 'refresh');
+        }
+        $water_list = $this->admin_model->get_water_month()->result_array();
+        // echo "<pre>";
+        // print_r($water_list);die;
+        $page_data['water_list'] = $water_list;
+        $page_data['page_name'] = 'water';
+        $page_data['page_title'] = 'water';
+        $this->load->view('index', $page_data);
     }
 }
