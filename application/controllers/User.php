@@ -75,8 +75,10 @@ class User extends CI_Controller {
     {
         $is_viewable_invoice = $this->user_model->is_viewable_invoice($invoice_id);
         if(!$is_viewable_invoice){
+            $this->session->set_flashdata('error', 'Có lỗi xảy ra, vui lòng thử lại!');
             redirect('user/invoice');
         }
+        $this->session->set_flashdata('success', 'Gửi yêu cầu thành công!');
         $this->user_model->confirm_payment($invoice_id);
         redirect('user/invoice');
     }
@@ -85,8 +87,10 @@ class User extends CI_Controller {
     {
         $is_viewable_invoice = $this->user_model->is_viewable_invoice($invoice_id);
         if(!$is_viewable_invoice){
+            $this->session->set_flashdata('error', 'Có lỗi xảy ra, vui lòng thử lại!');
             redirect('user/invoice');
         }
+        $this->session->set_flashdata('success', 'Đã hủy yêu cầu!');
         $this->user_model->cancel_confirm_payment($invoice_id);
         redirect('user/invoice');
     }
