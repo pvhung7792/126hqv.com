@@ -6,10 +6,7 @@
           <div class="col-sm-6">
           </div>
           <div class="col-sm-6">
-          <ol class="breadcrumb float-sm-right">
-              <li class="breadcrumb-item"><a href="<?php echo base_url('admin/contract')  ?>">Admin</a></li>
-              <li class="breadcrumb-item active">tạo hoá đơn</li>
-            </ol>
+
           </div>
         </div>
       </div>
@@ -154,7 +151,30 @@
                     <?php endif; ?>
                 </div>
             </div>
-
+            <?php if($invoice['status'] == 0): ?>
+            <div class="card card-primary">
+                <div class="card-header" id="abc">
+                    <h3 class="card-title">Hướng dẫn thanh toán</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <b>Hình thức: Chuyển khoản</b>
+                            <p>Ngân hàng: <b>ACB</b></p>
+                            <p>Số tài khoản: <b>22130147</b></p>
+                            <p>Chủ tài khoản: <b>PHAM VIET HUNG</b></p>
+                            <p>Nội dung: <b><?php echo 'P'.$this->user_model->get_user_room().' T'.$invoice['month'] ?></b></p>
+                            <p>Sau khi chuyển khoản, ấn vào nút <b>"Yêu cầu xác nhận thanh toán"</b> để admin xác minh thanh toán.</p>
+                        </div>
+                        <div class="col-md-12">
+                            <b>Hình thức: Khác</b>
+                            <p>Liên hệ sđt/zalo: <b>0365796803 - Hưng</b></p>
+                        </div>
+                    </div>
+                    <hr>
+                </div>
+            </div>
+            <?php endif; ?>
           </div>
         </div>
       </div>

@@ -85,8 +85,56 @@ class Admin extends CI_Controller {
             $this->load->view('index', $page_data);
         }elseif($action == 'password'){
             $page_data['user_info'] = $this->admin_model->get_user_by_id($user_id)->row_array();
-            $page_data['page_name'] = 'password';
-            $page_data['page_title'] = 'password';
+            $page_data['page_name'] = 'admin_password';
+            $page_data['page_title'] = 'admin_password';
+            $this->load->view('index', $page_data);
+        }
+    }
+
+    public function admin($action = '', $admin_id = '')
+    {   
+        if($action == 'add'){
+            $this->admin_model->add_admin();
+            redirect('admin/admin', 'refresh');
+        }elseif($action == 'edit'){
+            $this->admin_model->edit_admin($admin_id);
+            redirect('admin/admin', 'refresh');
+        }elseif($action == 'delete'){
+            $this->admin_model->delete_admin($admin_id);
+            $this->session->set_flashdata('success', 'xóa thành công!');
+            redirect('admin/admin', 'refresh');
+        }elseif($action == 'password'){
+            $this->admin_model->change_password($admin_id);
+            $this->session->set_flashdata('success', 'đổi mật khẩu thành công!');
+            redirect('admin/admin', 'refresh');
+        }
+        $admins = $this->admin_model->get_all_admin()->result_array();
+        $page_data['admins'] = $admins;
+        $page_data['page_title'] = 'admin';
+        $page_data['page_name'] = 'admin';
+        $this->load->view('index', $page_data);
+    }
+
+    public function admin_form($action = '', $admin_id = '')
+    {
+        if($action == 'create'){
+            $page_data['page_name'] = 'admin_add';
+            $page_data['page_title'] = 'admin_add';
+            $this->load->view('index', $page_data);
+        }elseif($action == 'update'){
+            $page_data['admin_info'] = $this->admin_model->get_admin_by_id($admin_id)->row_array();
+            $page_data['page_name'] = 'admin_edit';
+            $page_data['page_title'] = 'admin_edit';
+            $this->load->view('index', $page_data);
+        }elseif($action == 'profile'){
+            $page_data['admin_info'] = $this->admin_model->get_admin_by_id($admin_id)->row_array();
+            $page_data['page_name'] = 'admin_profile';
+            $page_data['page_title'] = 'admin_profile';
+            $this->load->view('index', $page_data);
+        }elseif($action == 'password'){
+            $page_data['admin_info'] = $this->admin_model->get_admin_by_id($admin_id)->row_array();
+            $page_data['page_name'] = 'admin_password';
+            $page_data['page_title'] = 'admin_password';
             $this->load->view('index', $page_data);
         }
     }
@@ -285,5 +333,29 @@ class Admin extends CI_Controller {
     {
         $this->admin_model->update_invoice_status($invoice_id, $status);
         redirect('admin/contract_and_invoice/'.$contract_id, 'refresh');
+    }
+
+    public function profile()
+    {
+        $page_data['admin_info'] = $this->admin_model->get_admin_by_id($this->session->userdata('user_id'))->row_array();
+        $page_data['page_name'] = 'profile';
+        $page_data['page_title'] = 'profile';
+        $this->load->view('index', $page_data);
+    }
+
+    public function change_password()
+    {
+        $page_data['page_name'] = 'change_password';
+        $page_data['page_title'] = 'change_password';
+        $this->load->view('index', $page_data);
+    }
+
+    public function password_change()
+    {
+        $res = $this->admin_model->password_change();
+        if(!$res){
+            redirect('admin/change_password');
+        }
+        redirect('home/logout');
     }
 }

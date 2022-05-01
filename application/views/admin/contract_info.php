@@ -37,7 +37,7 @@
                         <div class="col-md-6 col-sm-6">
                             <strong><i class="fas fa-money-bill mr-1"></i> Giá thuê/ tháng</strong>
                             <p class="text-muted">
-                            <?php echo $contract['price']; ?>
+                            <?php echo format_price($contract['price']); ?>
                             </p>
                         </div>
                     </div>

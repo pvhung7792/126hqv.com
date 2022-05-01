@@ -47,7 +47,7 @@
                         <tr>
                             <td><?php echo $key + 1; ?></td>
                             <td><a href="<?php echo base_url('admin/contract_and_invoice/'.$contract['id']) ?>"><?php echo $contract['room_name']; ?></a></td>
-                            <td><?php echo $contract['price']; ?></td>
+                            <td><?php echo format_price($contract['price']); ?></td>
                             <td><?php echo $contract['duration'].' tháng'; ?></td>
                             <td><?php echo date( 'd-m-Y', strtotime($contract['date_start'])); ?></td>
                             <td><?php echo date( 'd-m-Y', strtotime($contract['date_end'])); ?></td>

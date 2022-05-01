@@ -31,8 +31,16 @@
             </a>
           </li>
           <li class="nav-item">
-            <a href="<?php echo base_url('admin/user') ?>" class="nav-link">
+            <a href="<?php echo base_url('admin/admin') ?>" class="nav-link">
               <i class="nav-icon fa fa-user"></i>
+              <p>
+                Admin
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="<?php echo base_url('admin/user') ?>" class="nav-link">
+              <i class="nav-icon fa fa-users"></i>
               <p>
                 Người dùng
               </p>
@@ -59,6 +67,14 @@
               <i class="nav-icon fa fa-water"></i>
               <p>
                 Quản lý nước
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="<?php echo base_url('admin/profile') ?>" class="nav-link">
+              <i class="nav-icon fa fa-user"></i>
+              <p>
+                Thông tin cá nhân
               </p>
             </a>
           </li>

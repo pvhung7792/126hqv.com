@@ -15,10 +15,10 @@
 <section class="content">
     <div class="container-fluid">
         <div class="row">
+            <?php if($this_month_invoice): ?>
             <div class="col-md-12">
                 <h4>Hóa đơn tháng này</h4>
             </div>
-            <?php if($this_month_invoice): ?>
             <?php 
             foreach($invoices as $key => $invoice){
                 if($this_month_invoice['id'] == $invoice['id']){

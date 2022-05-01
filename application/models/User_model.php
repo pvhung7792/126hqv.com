@@ -67,4 +67,54 @@ class User_model extends CI_Model
         $room_id = $this->session->userdata('room_id');
         return $this->db->where('room_id', $room_id)->where('status', 1)->get('contracts');
     }
+
+    function get_user_room()
+    {
+        $room_id = $this->session->userdata('room_id');
+        return $this->db->where('id', $room_id)->get('rooms')->row('name');
+    }
+
+    function edit_profile()
+    {
+        $validate = $this->check_duplicate($this->session->userdata('user_id'));
+        if(!$validate){
+            $this->session->set_flashdata('error', 'Số điện thoại đã tồn tại!');
+            redirect('user/account');
+        }
+        $data = $this->input->post();
+        $this->db->where('id', $this->session->userdata('user_id'))->update('users', $data);
+    }
+
+    function check_duplicate($user_id = '')
+    {
+        $data = array(
+            'phone' => $this->input->post('phone')
+        );
+        if($user_id){
+            $this->db->where('id !=', $user_id);
+        }
+        $user = $this->db->get_where('users', $data);
+        if($user->num_rows() > 0){
+            return false;
+        }
+        return true;
+    }
+
+    function password_change()
+    {
+        $user_id = $this->session->userdata('user_id');
+        $credentials = array(
+            'id' => $user_id,
+            'password' => sha1(html_escape($this->input->post('old_password')))
+        );
+        $user = $this->db->get_where('users', $credentials);
+        if($user->num_rows() > 0) {
+            $this->db->where('id', $user_id);
+            $this->db->update('users', array('password' => sha1(html_escape($this->input->post('new_password')))));
+            return true;
+        }else{
+            $this->session->set_flashdata('error', 'Mật khẩu cũ không chính xác!');
+            return false;
+        }
+    }
 }

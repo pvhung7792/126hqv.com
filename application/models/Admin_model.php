@@ -53,13 +53,6 @@ class Admin_model extends CI_Model
         return $this->db->get('rooms');
     }
 
-    function get_all_user()
-    {
-        $this->db->where('role_id', 2);
-        $this->db->where('is_delete', 0);
-        return $this->db->get('users');
-    }
-
     function get_all_user_with_room()
     {   
         $this->db->select('users.*, rooms.name as room_name')->from('users')->join('rooms', 'users.room_id = rooms.id');
@@ -105,21 +98,6 @@ class Admin_model extends CI_Model
         $this->session->set_flashdata('success', 'cập nhật thành công!');
     }
 
-    function check_duplicate($user_id = '')
-    {
-        $data = array(
-            'phone' => html_escape($this->input->post('phone'))
-        );
-        if($user_id){
-            $this->db->where('id !=', $user_id);
-        }
-        $user = $this->db->get_where('users', $data);
-        if($user->num_rows() > 0){
-            return false;
-        }
-        return true;
-    }
-
     function delete_user($user_id)
     {
         $this->db->where('id', $user_id);
@@ -137,6 +115,75 @@ class Admin_model extends CI_Model
     {
         $this->db->where('role_id', 2);
         $this->db->where('id', $user_id);
+        return $this->db->get('users');
+    }
+
+    function check_duplicate($user_id = '')
+    {
+        $data = array(
+            'phone' => html_escape($this->input->post('phone'))
+        );
+        if($user_id){
+            $this->db->where('id !=', $user_id);
+        }
+        $user = $this->db->get_where('users', $data);
+        if($user->num_rows() > 0){
+            return false;
+        }
+        return true;
+    }
+
+    function get_all_admin()
+    {   
+        $this->db->where('role_id', 1);
+        $this->db->where('is_delete', 0);
+        $this->db->where('id !=', 1);
+        return $this->db->get('users');
+    }
+
+    function add_admin()
+    {
+        $validate = $this->check_duplicate();
+        if(!$validate){
+            $this->session->set_flashdata('error', 'số điện thoại đã tồn tại');
+            redirect('admin/admin_form/create', 'refresh');
+        }
+        $data['name'] = html_escape($this->input->post('name'));
+        $data['email'] = html_escape($this->input->post('email'));
+        $data['phone'] = html_escape($this->input->post('phone'));
+        $data['role_id'] = 1;
+        $data['password'] = sha1(html_escape($this->input->post('password')));
+
+        $this->db->insert('users', $data);
+        $this->session->set_flashdata('success', 'thêm mới thành công!');
+    }
+
+    function edit_admin($admin_id)
+    {
+        $validate = $this->check_duplicate($admin_id);
+        if(!$validate){
+            $this->session->set_flashdata('error', 'số điện thoại đã tồn tại');
+            redirect('admin/admin_form/update/'.$admin_id, 'refresh');
+        }
+        $data['name'] = html_escape($this->input->post('name'));
+        $data['email'] = html_escape($this->input->post('email'));
+        $data['phone'] = html_escape($this->input->post('phone'));
+
+        $this->db->where('id', $admin_id);
+        $this->db->update('users', $data);
+        $this->session->set_flashdata('success', 'cập nhật thành công!');
+    }
+
+    function delete_admin($admin_id)
+    {
+        $this->db->where('id', $admin_id);
+        $this->db->update('users', array('is_delete' => 1));
+    }
+
+    function get_admin_by_id($admin_id)
+    {
+        $this->db->where('role_id', 1);
+        $this->db->where('id', $admin_id);
         return $this->db->get('users');
     }
 
@@ -468,5 +515,23 @@ class Admin_model extends CI_Model
             'room_id' => $room_id
         );
         return $this->db->get_where('water', $args);
+    }
+
+    function password_change()
+    {
+        $user_id = $this->session->userdata('user_id');
+        $credentials = array(
+            'id' => $user_id,
+            'password' => sha1(html_escape($this->input->post('old_password')))
+        );
+        $user = $this->db->get_where('users', $credentials);
+        if($user->num_rows() > 0) {
+            $this->db->where('id', $user_id);
+            $this->db->update('users', array('password' => sha1(html_escape($this->input->post('new_password')))));
+            return true;
+        }else{
+            $this->session->set_flashdata('error', 'Mật khẩu cũ không chính xác!');
+            return false;
+        }
     }
 }

@@ -97,11 +97,40 @@ class User extends CI_Controller {
 
     public function contract()
     {
-		$this->dashboard();
+        $page_data['contract'] = $this->user_model->get_user_contract()->row_array();
+        $page_data['page_title'] = 'contract_info';
+        $page_data['page_name'] = 'contract_info';
+        $this->load->view('index', $page_data);
     }
 
     public function account()
     {
-		$this->dashboard();
+        $page_data['user_info'] = $this->admin_model->get_user_by_id($this->session->userdata('user_id'))->row_array();
+        $page_data['page_title'] = 'profile';
+        $page_data['page_name'] = 'profile';
+        $this->load->view('index', $page_data);
+    }
+
+    public function edit_profile()
+    {
+        $this->user_model->edit_profile();
+        $this->session->set_flashdata('success', 'Cập nhât thông tin thành công!');
+        redirect('user/account');
+    }
+
+    public function change_password()
+    {
+        $page_data['page_title'] = 'change_password';
+        $page_data['page_name'] = 'change_password';
+        $this->load->view('index', $page_data);
+    }
+
+    public function password_change()
+    {
+        $res = $this->user_model->password_change();
+        if(!$res){
+            redirect('user/change_password');
+        }
+        redirect('home/logout');
     }
 }
