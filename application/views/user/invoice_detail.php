@@ -144,12 +144,14 @@
                   </div>
                 <div class="card-footer">
                     <?php if($invoice['status'] == 0): ?>
-                    <a href="<?php echo base_url('user/confirm_payment/'.$invoice['contract_id']) ?>" class="btn btn-success">Yêu cầu xác nhận thanh toán</a>
+                    <a href="<?php echo base_url('user/confirm_payment/'.$invoice['id']) ?>" class="btn btn-success">Yêu cầu xác nhận thanh toán</a>
                     <?php endif; ?>
                     <?php if($invoice['status'] == 1): ?>
-                    <a href="<?php echo base_url('user/cancel_confirm_payment/'.$invoice['contract_id']) ?>" class="btn btn-danger">Hủy yêu cầu xác nhận thanh toán</a>
+                    <a href="<?php echo base_url('user/cancel_confirm_payment/'.$invoice['id']) ?>" class="btn btn-danger">Hủy yêu cầu xác nhận thanh toán</a>
                     <?php endif; ?>
+                    <?php if($invoice['status'] == 2): ?>
                     <a href="javascript:window.print()" class="btn btn-primary d-print-none"><i class="mdi mdi-printer"></i> In hóa đơn</a>
+                    <?php endif; ?>
                 </div>
             </div>
 

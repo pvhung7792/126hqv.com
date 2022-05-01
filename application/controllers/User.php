@@ -71,6 +71,26 @@ class User extends CI_Controller {
         $this->load->view('index', $page_data);
     }
 
+    public function confirm_payment($invoice_id)
+    {
+        $is_viewable_invoice = $this->user_model->is_viewable_invoice($invoice_id);
+        if(!$is_viewable_invoice){
+            redirect('user/invoice');
+        }
+        $this->user_model->confirm_payment($invoice_id);
+        redirect('user/invoice');
+    }
+
+    public function cancel_confirm_payment($invoice_id)
+    {
+        $is_viewable_invoice = $this->user_model->is_viewable_invoice($invoice_id);
+        if(!$is_viewable_invoice){
+            redirect('user/invoice');
+        }
+        $this->user_model->cancel_confirm_payment($invoice_id);
+        redirect('user/invoice');
+    }
+
     public function contract()
     {
 		$this->dashboard();

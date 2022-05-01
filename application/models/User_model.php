@@ -46,6 +46,22 @@ class User_model extends CI_Model
         return $this->db->where('id', $invoice_id)->get('invoices');
     }
 
+    function confirm_payment($invoice_id)
+    {
+        $invoice_status = $this->get_invoice_by_id($invoice_id)->row('status');
+        if($invoice_status != 2){
+            $this->db->where('id', $invoice_id)->update('invoices', array('status' => 1));
+        }
+    }
+
+    function cancel_confirm_payment($invoice_id)
+    {
+        $invoice_status = $this->get_invoice_by_id($invoice_id)->row('status');
+        if($invoice_status != 2){
+            $this->db->where('id', $invoice_id)->update('invoices', array('status' => 0));
+        }
+    }
+
     function get_user_contract()
     {
         $room_id = $this->session->userdata('room_id');
