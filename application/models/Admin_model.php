@@ -192,7 +192,8 @@ class Admin_model extends CI_Model
         $this->db->select('contracts.*, rooms.name as room_name')
         ->from('contracts')
         ->join('rooms', 'rooms.id = contracts.room_id')
-        ->where('contracts.status', 1);
+        ->where('contracts.status', 1)
+        ->order_by('room_name ASC');
         return $this->db->get();
     }
 
