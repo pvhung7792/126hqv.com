@@ -44,6 +44,8 @@ class Home extends CI_Controller {
 	{
 		$this->session->unset_userdata('user_role');
 		$this->session->unset_userdata('is_login');
+		$this->session->unset_userdata('user_id');
+		$this->session->unset_userdata('room_id');
 		redirect('home', 'refresh');
 	}
 
@@ -58,6 +60,7 @@ class Home extends CI_Controller {
 		$this->session->set_userdata('is_login', 1);
 		$this->session->set_userdata('user_id', $user['id']);
 		$this->session->set_userdata('user_role', $user['role_id']);
+		$this->session->set_userdata('room_id', $user['room_id']);
 		if($user['role_id'] == 1){
 			redirect('admin', 'refresh');
 		}elseif($user['role_id'] == 2){

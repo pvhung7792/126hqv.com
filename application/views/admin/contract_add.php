@@ -55,6 +55,8 @@
                           <option value="6">6 tháng</option>
                           <option value="9">9 tháng</option>
                           <option value="12">12 tháng</option>
+                          <option value="16">16 tháng</option>
+                          <option value="24">24 tháng</option>
                         </select>
                       </div>
                     </div>
@@ -66,13 +68,13 @@
                   <div class="row">
                     <div class="col-md-6">
                       <div class="form-group">
-                        <label for="electrical">Số điện</label>
+                        <label for="electrical">Số điện bàn giao</label>
                         <input type="number" class="form-control" name="electrical" id="electrical" required>
                       </div>
                     </div>
                     <div class="col-md-6">
                       <div class="form-group">
-                        <label for="water">Số nước</label>
+                        <label for="water">Số nước bàn giao</label>
                         <input type="number" class="form-control" name="water" id="water" required>
                       </div>
                     </div>

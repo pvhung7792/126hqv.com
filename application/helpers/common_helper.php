@@ -20,3 +20,11 @@ if(!function_exists('format_price')){
         return $price.$symbol;
     }
 }
+
+if(!function_exists('dd')){
+    function dd($value) {
+        echo "<pre>";
+        print_r($value);
+        die;
+    }
+}

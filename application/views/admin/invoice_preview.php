@@ -30,7 +30,7 @@
               </div>
               <!-- /.card-header -->
               <!-- form start -->
-              <form action="<?php echo base_url('admin/invoice_form/add/' . $invoice_data['contract_id']) ?>" method="post">
+              <form action="<?php echo base_url('admin/invoice/add/' . $invoice_data['contract_id']) ?>" method="post">
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-6">
@@ -67,26 +67,29 @@
                     <div class="row">
                         <div class="col-md-3">
                             <div class="form-group">
-                                <label for="room_id">Số điện tháng trước</label>
+                                <label>Số điện tháng trước</label>
                                 <p><b><?php echo $invoice_data['last_month_elec'] ?></b></p>
+                                <input type="number" class="form-control" name="pre_elec" value="<?php echo $invoice_data['last_month_elec']; ?>" hidden>
                             </div>
                         </div>
                         <div class="col-md-3">
                             <div class="form-group">
-                                <label for="room_id">Số điện tháng này</label>
+                                <label>Số điện tháng này</label>
                                 <p><b><?php echo $invoice_data['this_month_elec'] ?></b></p>
+                                <input type="number" class="form-control" name="this_elec" value="<?php echo $invoice_data['this_month_elec']; ?>" hidden>
                             </div>
                         </div>
                         <div class="col-md-3">
                             <div class="form-group">
-                                <label for="room_id">Lượng điện sử dụng</label>
+                                <label>Lượng điện sử dụng</label>
                                 <p><b><?php echo $invoice_data['this_month_elec'] - $invoice_data['last_month_elec'] ?></b></p>
                             </div>
                         </div>
                         <div class="col-md-3">
                             <div class="form-group">
-                                <label for="room_id">Thành tiền</label>
+                                <label>Thành tiền</label>
                                 <p><b><?php echo format_price($invoice_data['electrical']) ?></b></p>
+                                <input type="number" class="form-control" name="electrical" value="<?php echo $invoice_data['electrical']; ?>" hidden>
                             </div>
                         </div>
                     </div>
@@ -94,34 +97,54 @@
                     <div class="row">
                         <div class="col-md-3">
                             <div class="form-group">
-                                <label for="room_id">Số nước tháng trước</label>
+                                <label>Số nước tháng trước</label>
                                 <p><b><?php echo $invoice_data['last_month_water'] ?></b></p>
+                                <input type="number" class="form-control" name="pre_water" value="<?php echo $invoice_data['last_month_water']; ?>" hidden>
                             </div>
                         </div>
                         <div class="col-md-3">
                             <div class="form-group">
-                                <label for="room_id">Số nước tháng này</label>
+                                <label>Số nước tháng này</label>
                                 <p><b><?php echo $invoice_data['this_month_water'] ?></b></p>
+                                <input type="number" class="form-control" name="this_water" value="<?php echo $invoice_data['this_month_water']; ?>" hidden>
                             </div>
                         </div>
                         <div class="col-md-3">
                             <div class="form-group">
-                                <label for="room_id">Lượng nước sử dụng</label>
+                                <label>Lượng nước sử dụng</label>
                                 <p><b><?php echo $invoice_data['this_month_water'] - $invoice_data['last_month_water'] ?></b></p>
                             </div>
                         </div>
                         <div class="col-md-3">
                             <div class="form-group">
-                                <label for="room_id">Thành tiền</label>
+                                <label>Thành tiền</label>
                                 <p><b><?php echo format_price($invoice_data['water']) ?></b></p>
+                                <input type="number" class="form-control" name="water" value="<?php echo $invoice_data['water']; ?>" hidden>
                             </div>
                         </div>
                     </div>
-                </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="discount">Tiền giảm</label>
+                                <input type="number" class="form-control" name="discount" id="discount" value=0>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="note">Ghi chú</label>
+                                <textarea name="note" id="note" class="form-control" cols="30" rows="5"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                  </div>
                 <!-- /.card-body -->
 
                 <div class="card-footer">
                   <button type="submit" class="btn btn-primary">Xác nhận</button>
+                  <a href="<?php echo base_url('admin/contract_and_invoice/'.$invoice_data['contract_id']) ?>" class="btn btn-danger">Hủy</a>
                 </div>
               </form>
             </div>

@@ -37,6 +37,10 @@
                     <input type="text" class="form-control" id="name" name="name" placeholder="Tên người dùng">
                   </div>
                   <div class="form-group">
+                    <label for="phone">Số điện thoại</label>
+                    <input type="text" class="form-control" id="phone" name="phone" placeholder="Số điện thoại">
+                  </div>
+                  <div class="form-group">
                     <label for="password">Mật khẩu</label>
                     <input type="password" class="form-control" id="password" name="password" placeholder="Mật khẩu...">
                   </div>
@@ -54,10 +58,6 @@
                         </option>
                         <?php endforeach; ?>
                     </select>
-                  </div>
-                  <div class="form-group">
-                    <label for="phone">Số điện thoại</label>
-                    <input type="text" class="form-control" id="phone" name="phone" placeholder="Số điện thoại">
                   </div>
                   <div class="form-group">
                     <label for="id_number">Số CMT/CCCD</label>

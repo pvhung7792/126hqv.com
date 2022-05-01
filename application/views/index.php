@@ -11,11 +11,17 @@
     
 <?php
     if($this->session->userdata('is_login') == 1):
+    if($this->session->userdata('user_role') == 1){
+        $role = 'admin';
+    }
+    if($this->session->userdata('user_role') == 2){
+        $role = 'user';
+    }
 ?>  <div class="wrapper">
         <?php include 'header.php' ?>
-        <?php include 'navigation.php' ?>
+        <?php include $role.'/'.'navigation.php' ?>
                     <!-- BEGIN PlACE PAGE CONTENT HERE -->
-        <?php include 'admin/'.$page_name.'.php';?>
+        <?php include $role.'/'.$page_name.'.php';?>
                     <!-- END PLACE PAGE CONTENT HERE -->
     </div>
 <?php   

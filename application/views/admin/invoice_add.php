@@ -59,7 +59,8 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="room_id">Phòng <?php echo $room['name']; ?></label>
+                                <label for="room_id">Phòng</label>
+                                <p><?php echo $room['name']; ?></p>
                                 <input type="number" class="form-control" name="room_id" id="room_id" value="<?php echo $room['id']; ?>" hidden>
                             </div>
                         </div>
@@ -69,6 +70,7 @@
 
                 <div class="card-footer">
                   <button type="submit" class="btn btn-primary">Tạo</button>
+                  <a href="<?php echo base_url('admin/contract_and_invoice/'.$contract['id']); ?>" class="btn btn-danger">Quay lại</a>
                 </div>
               </form>
             </div>

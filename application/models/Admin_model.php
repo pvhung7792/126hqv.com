@@ -169,7 +169,7 @@ class Admin_model extends CI_Model
         $this->db->where('id', $contract_id);
         $this->db->update('contracts', array('status' => 0));
 
-        $room_id = get_contract_by_id($contract_id)->row('room_id');
+        $room_id = $this->get_contract_by_id($contract_id)->row('room_id');
         $this->db->where('id', $room_id);
         $this->db->update('rooms', array('status' => 0));
     }
@@ -319,18 +319,18 @@ class Admin_model extends CI_Model
         return $this->db->get();
     }
 
-    function add_invoice($contract_id)
+    function preview_invoice($contract_id)
     {   
         $month = $this->input->post('month');
         $year = $this->input->post('year');
         if(!$this->check_duplicate_invoice($month, $year, $contract_id)){
             $this->session->set_flashdata('error', 'Hóa đơn đã tồn tại ! Không thể tạo thêm');
-            return;
+            redirect('admin/invoice_form/create/'.$contract_id, 'refresh');
         }
         $room_id = $this->input->post('room_id');
         if(!$this->check_water_electrical($month, $year, $room_id)){
             $this->session->set_flashdata('error', 'Chưa có thông tin điện/nước !');
-            return;
+            redirect('admin/invoice_form/create/'.$contract_id, 'refresh');
         }
         $contract = $this->get_contract_by_id($contract_id)->row_array();
         $start_date = $contract['date_start'];
@@ -339,12 +339,12 @@ class Admin_model extends CI_Model
         $contract_month = date("n", $dateValue);
         if($year < $contract_year){
             $this->session->set_flashdata('error', 'Thời gian không phù hợp!');
-            return;
+            redirect('admin/invoice_form/create/'.$contract_id, 'refresh');
         }
         if($year == $contract_year){
             if($month < $contract_month){
                 $this->session->set_flashdata('error', 'Thời gian không phù hợp!');
-                return;
+                redirect('admin/invoice_form/create/'.$contract_id, 'refresh');
             }
         }
         $invoice_nums = $this->db->where('contract_id', $contract_id)->get('invoices')->num_rows();
@@ -381,6 +381,44 @@ class Admin_model extends CI_Model
             'water' => ($this_month_water - $last_month_water) * get_setting('water_price')
         );
         return $invoice_data;
+    }
+
+    function add_invoice($contract_id)
+    {
+        $data = $this->input->post();
+        $data['contract_id'] = $contract_id;
+        $data['total'] = $data['room'] + $data['electrical'] + $data['water'] - $data['discount'];
+        $this->db->insert('invoices', $data);
+    }
+
+    function get_invoice($contract_id)
+    {
+        return $this->db->where('contract_id', $contract_id)->order_by('year DESC')->order_by('month DESC')->get('invoices');
+    }
+
+    function get_invoice_by_id($invoice_id)
+    {
+        return $this->db->where('id', $invoice_id)->get('invoices');
+    }
+
+    function edit_invoice($invoice_id)
+    {
+        $invoice = $this->get_invoice_by_id($invoice_id)->row_array();
+        $data['note'] = $this->input->post('note');
+        $data['discount'] = $this->input->post('discount');
+        $data['total'] = $invoice['room'] + $invoice['electrical'] + $invoice['water'] - $data['discount'];
+        $this->db->where('id', $invoice_id);
+        $this->db->update('invoices', $data);
+    }
+
+    function delete_invoice($invoice_id)
+    {
+        $this->db->where('id', $invoice_id)->delete('invoices');
+    }
+
+    function update_invoice_status($invoice_id, $status)
+    {
+        $this->db->where('id', $invoice_id)->update('invoices', array('status' => $status));
     }
     
     function check_duplicate_invoice($month, $year, $contract_id)

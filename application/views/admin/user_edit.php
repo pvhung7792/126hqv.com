@@ -37,6 +37,10 @@
                     <input type="text" class="form-control" id="name" name="name" placeholder="Tên người dùng" value="<?php echo $user_info['name']; ?>">
                   </div>
                   <div class="form-group">
+                    <label for="phone">Số điện thoại</label>
+                    <input type="text" class="form-control" id="phone" name="phone" placeholder="Số điện thoại" value="<?php echo $user_info['phone']; ?>">
+                  </div>
+                  <div class="form-group">
                     <label for="email">Email</label>
                     <input type="text" class="form-control" id="email" name="email" placeholder="Email" value="<?php echo $user_info['email']; ?>">
                   </div>
@@ -52,10 +56,6 @@
                         </option>
                         <?php endforeach; ?>
                     </select>
-                  </div>
-                  <div class="form-group">
-                    <label for="phone">Số điện thoại</label>
-                    <input type="text" class="form-control" id="phone" name="phone" placeholder="Số điện thoại" value="<?php echo $user_info['phone']; ?>">
                   </div>
                   <div class="form-group">
                     <label for="id_number">Số CMT/CCCD</label>

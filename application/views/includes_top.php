@@ -25,4 +25,14 @@
   <link rel="stylesheet" href="<?php echo base_url('assets/datatables-buttons/css/buttons.bootstrap4.min.css') ?>">
   <!-- Theme style -->
   <link rel="stylesheet" href="<?php echo base_url('assets/toastr/toastr.min.css') ?>">
+
+  <style>
+  .borderless td, .borderless th {
+    border: none;
+  }
+  @media print {
+  .d-print-none {
+    display: none !important; }
+  }
+  </style>
   
