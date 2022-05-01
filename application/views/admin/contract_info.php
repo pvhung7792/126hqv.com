@@ -21,20 +21,20 @@
     <section class="content">
       <div class="container-fluid">
         <div class="row">
-          <div class="col-md-6 offset-md-3">
+          <div class="col-md-6 offset-md-3 col-sm-12">
             <div class="card card-primary">
                 <div class="card-header">
                     <h3 class="card-title">Thông tin hợp đồng</h3>
                 </div>
                 <div class="card-body">
                     <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-6 col-sm-6">
                             <strong><i class="fas fa-house-user mr-1"></i> Số phòng</strong>
                             <p class="text-muted">
                             <?php echo $this->admin_model->get_room_by_id($contract['room_id'])->row('name'); ?>
                             </p>
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-6 col-sm-6">
                             <strong><i class="fas fa-money-bill mr-1"></i> Giá thuê/ tháng</strong>
                             <p class="text-muted">
                             <?php echo $contract['price']; ?>
@@ -44,13 +44,13 @@
                     <hr>
 
                     <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-6 col-sm-6">
                             <strong><i class="fas fa-bolt mr-1"></i> Số điện</strong>
                             <p class="text-muted">
                             <?php echo $contract['electrical']; ?>
                             </p>
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-6 col-sm-6">
                             <strong><i class="fas fa-water mr-1"></i> Số nước</strong>
                             <p class="text-muted">
                             <?php echo $contract['water']; ?>
@@ -68,13 +68,13 @@
                     </div>
                     <hr>
                     <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-6 col-sm-6">
                             <strong><i class="fas fa-clock mr-1"></i> Ngày bắt đầu</strong>
                             <p class="text-muted">
                             <?php echo $contract['date_start']; ?>
                             </p>
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-6 col-sm-6">
                             <strong><i class="fas fa-clock mr-1"></i> Ngày kết thúc</strong>
                             <p class="text-muted">
                             <?php echo $contract['date_end']; ?>
