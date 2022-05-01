@@ -22,7 +22,7 @@
       <div class="container-fluid">
         <div class="row">
           <!-- left column -->
-          <div class="col-md-6 offset-md-3">
+          <div class="col-md-6 offset-md-3 col-sm-12">
             <!-- general form elements -->
             <div class="card card-primary">
               <div class="card-header">
@@ -33,7 +33,7 @@
               <form action="<?php echo base_url('admin/invoice_form/add/' . $contract['id']) ?>" method="post">
                 <div class="card-body">
                     <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-6 col-sm-6">
                             <div class="form-group">
                                 <label for="month">Tháng</label>
                                 <select class="form-control" name="month" id="month">
@@ -44,7 +44,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-6 col-sm-6">
                             <div class="form-group">
                                 <label for="year">Năm</label>
                                 <select class="form-control" name="year" id="year">

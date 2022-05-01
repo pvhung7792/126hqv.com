@@ -22,7 +22,7 @@
       <div class="container-fluid">
         <div class="row">
           <!-- left column -->
-          <div class="col-md-6 offset-md-3">
+          <div class="col-md-6 offset-md-3 col-sm-12">
             <!-- general form elements -->
             <div class="card card-primary">
               <div class="card-header">
@@ -41,13 +41,13 @@
                     </select>
                   </div>
                   <div class="row">
-                    <div class="col-md-6">
+                    <div class="col-md-6 col-sm-6">
                       <div class="form-group">
                         <label for="price">Giá/tháng</label>
                         <input type="number" class="form-control" name="price" id="price" value="<?php echo $contract['price'] ?>" required>
                       </div>
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-md-6 col-sm-6">
                       <div class="form-group">
                         <label for="duration">Thời hạn</label>
                         <select class="form-control" name="duration" id="duration">
@@ -65,13 +65,13 @@
                     <textarea name="note" id="note" class="form-control" cols="30" rows="5" value="<?php echo $contract['note'] ?>"></textarea>
                   </div>
                   <div class="row">
-                    <div class="col-md-6">
+                    <div class="col-md-6 col-sm-6">
                       <div class="form-group">
                         <label for="electrical">Số điện</label>
                         <input type="number" class="form-control" name="electrical" id="electrical" value="<?php echo $contract['electrical'] ?>" required>
                       </div>
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-md-6 col-sm-6">
                       <div class="form-group">
                         <label for="water">Số nước</label>
                         <input type="number" class="form-control" name="water" id="water" value="<?php echo $contract['water'] ?>" required>
@@ -79,13 +79,13 @@
                     </div>
                   </div>
                   <div class="row">
-                    <div class="col-md-6">
+                    <div class="col-md-6 col-sm-6">
                       <div class="form-group">
                         <label for="date_start">Ngày bắt đầu</label>
                         <input type="date" class="form-control" name="date_start" id="date_start" value="<?php echo $contract['date_start'] ?>">
                       </div>
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-md-6 col-sm-6">
                       <div class="form-group">
                         <label for="date_end">Ngày hết hạn</label>
                         <input type="date" class="form-control" name="date_end" id="date_end" value="<?php echo $contract['date_end'] ?>">
