@@ -26,7 +26,7 @@
                 }
             } 
             ?>
-            <div class="col-md-2">
+            <div class="col-md-3">
                 <a href="<?php echo base_url('user/invoice_detail/'.$this_month_invoice['id']) ?>">
                 <div class="card card-primary">
                     <div class="card-header">
@@ -55,7 +55,7 @@
                 <h4>Hóa đơn tháng trước</h4>
             </div>
             <?php foreach($invoices as $invoice): ?>
-            <div class="col-md-2">
+            <div class="col-md-3 col-sm-6">
                 <a href="<?php echo base_url('user/invoice_detail/'.$invoice['id']) ?>">
                 <div class="card card-success">
                     <div class="card-header">
