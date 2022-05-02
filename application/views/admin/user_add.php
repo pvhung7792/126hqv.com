@@ -45,10 +45,6 @@
                     <input type="password" class="form-control" id="password" name="password" placeholder="Mật khẩu...">
                   </div>
                   <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="text" class="form-control" id="email" name="email" placeholder="Email">
-                  </div>
-                  <div class="form-group">
                     <label for="room_id">Phòng</label>
                     <?php $rooms = $this->admin_model->get_all_room()->result_array(); ?>
                     <select id="room_id" name="room_id" class="form-control">
@@ -58,10 +54,6 @@
                         </option>
                         <?php endforeach; ?>
                     </select>
-                  </div>
-                  <div class="form-group">
-                    <label for="id_number">Số CMT/CCCD</label>
-                    <input type="text" class="form-control" id="id_number" name="id_number" placeholder="Số CMT/CCCD">
                   </div>
                 </div>
                 <!-- /.card-body -->

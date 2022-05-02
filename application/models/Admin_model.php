@@ -68,10 +68,8 @@ class Admin_model extends CI_Model
             $this->session->set_flashdata('error', 'số điện thoại đã tồn tại');
             redirect('admin/user_form/create', 'refresh');
         }
-        $data['name'] = html_escape($this->input->post('name'));
-        $data['email'] = html_escape($this->input->post('email'));
-        $data['id_number'] = html_escape($this->input->post('id_number'));
-        $data['phone'] = html_escape($this->input->post('phone'));
+        $data['name'] = $this->input->post('name');
+        $data['phone'] = $this->input->post('phone');
         $data['role_id'] = 2;
         $data['room_id'] = $this->input->post('room_id');
         $data['password'] = sha1(html_escape($this->input->post('password')));
