@@ -17,10 +17,19 @@
         <div class="row">
           <div class="col-md-6 offset-md-3 col-sm-12">
             <div class="card card-primary">
-              <div class="card-header" id="abc">
+              <div class="card-header d-print-none" id="abc">
                 <h3 class="card-title">Hóa đơn phòng <?php echo $this->admin_model->get_room_by_id($invoice['room_id'])->row('name') ?></h3>
               </div>
                 <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-12 text-center">
+                            <h3>Hóa đơn phòng trọ</h3>
+                        </div>
+                        <div class="col-md-12">
+                            <p>Địa chỉ: <b>Số 7 - dãy B1 ngõ 126, đường Hoàng Quốc Việt, Phường Nghĩa Tân, Quận Cầu Giấy, Thành phố Hà Nội</b></p>
+                            <p>Phòng số: <b><?php echo $this->admin_model->get_room_by_id($invoice['room_id'])->row('name') ?></b> </p>
+                        </div>
+                    </div>
                     <div class="row">
                         <div class="col-md-6 col-sm-6">
                             <div class="form-group">
@@ -45,21 +54,24 @@
                     </div>
                     <hr>
                     <div class="row">
+                        <div class="col-md-12">
+                            <label>Tiền điện</label>
+                        </div>
                         <div class="col-md-3 col-sm-6">
                             <div class="form-group">
-                                <label>Số điện tháng trước</label>
+                                <label>Chỉ số đầu</label>
                                 <p><b><?php echo $invoice['pre_elec'] ?></b></p>
                             </div>
                         </div>
                         <div class="col-md-3 col-sm-6">
                             <div class="form-group">
-                                <label>Số điện tháng này</label>
+                                <label>Chỉ số cuối</label>
                                 <p><b><?php echo $invoice['this_elec'] ?></b></p>
                             </div>
                         </div>
                         <div class="col-md-3 col-sm-6">
                             <div class="form-group">
-                                <label>Lượng điện sử dụng</label>
+                                <label>Số lượng</label>
                                 <p><b><?php echo $invoice['this_elec'] - $invoice['pre_elec'] ?></b></p>
                             </div>
                         </div>
@@ -72,21 +84,24 @@
                     </div>
                     <hr>
                     <div class="row">
+                        <div class="col-md-12">
+                            <label>Tiền nước</label>
+                        </div>
                         <div class="col-md-3 col-sm-6">
                             <div class="form-group">
-                                <label>Số nước tháng trước</label>
+                                <label>Chỉ số đầu</label>
                                 <p><b><?php echo $invoice['pre_water'] ?></b></p>
                             </div>
                         </div>
                         <div class="col-md-3 col-sm-6">
                             <div class="form-group">
-                                <label>Số nước tháng này</label>
+                                <label>Chỉ số cuối</label>
                                 <p><b><?php echo $invoice['this_water'] ?></b></p>
                             </div>
                         </div>
                         <div class="col-md-3 col-sm-6">
                             <div class="form-group">
-                                <label>Lượng nước sử dụng</label>
+                                <label>Số lượng</label>
                                 <p><b><?php echo $invoice['this_water'] - $invoice['pre_water'] ?></b></p>
                             </div>
                         </div>
@@ -107,8 +122,11 @@
                         </div>
                     </div>
                     <?php endif; ?>
-                    <div class="row">
-                        <div class="col-md-6"></div>
+                    <div class="row flex-column-reverse flex-md-row">
+                        <div class="col-md-6 text-center">
+                            <img src="<?php echo base_url('uploads/general/my-signature-1.png') ?>" alt="" style="max-height:120px">
+                            <p><b>Phạm Việt Hưng</b></p>
+                        </div>
                         <div class="col-md-6">
                             <table class="table borderless">
                                 <tbody>

@@ -65,8 +65,9 @@ class User extends CI_Controller {
             redirect('user/invoice');
         }
         $invoice = $this->user_model->get_invoice_by_id($invoice_id)->row_array();
+        $room_name = $this->admin_model->get_room_by_id($invoice['room_id'])->row('name');
         $page_data['invoice'] = $invoice;
-        $page_data['page_title'] = 'invoice_detail';
+        $page_data['page_title'] = 'Hóa đơn phòng '.$room_name. ' tháng '.$invoice['month'].' năm '.$invoice['year'];
         $page_data['page_name'] = 'invoice_detail';
         $this->load->view('index', $page_data);
     }
