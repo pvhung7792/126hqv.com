@@ -31,8 +31,15 @@
     border: none;
   }
   @media print {
-  .d-print-none {
-    display: none !important; }
+    .d-print-none {
+      display: none !important; 
+    }
+    
+    #invoice {
+      max-width: 100%;
+      margin: 0;
+      flex: unset;
+    }
   }
   </style>
   

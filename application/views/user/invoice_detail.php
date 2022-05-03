@@ -15,7 +15,7 @@
     <section class="content">
       <div class="container-fluid">
         <div class="row">
-          <div class="col-md-6 offset-md-3 col-sm-12">
+          <div class="col-md-6 offset-md-3 col-sm-12" id="invoice">
             <div class="card card-primary">
               <div class="card-header d-print-none" id="abc">
                 <h3 class="card-title">Hóa đơn phòng <?php echo $this->admin_model->get_room_by_id($invoice['room_id'])->row('name') ?></h3>
@@ -125,7 +125,7 @@
                     <div class="row flex-column-reverse flex-md-row">
                         <div class="col-md-6 text-center">
                             <?php if($invoice['status'] == 2): ?>
-                            <p><b>Chủ trọ:</p>
+                            <p><b>Chủ trọ:</b></p>
                             <img src="<?php echo base_url('uploads/general/my-signature-1.png') ?>" alt="" style="max-height:120px">
                             <p><b>Phạm Việt Hưng</b></p>
                             <?php endif; ?>
