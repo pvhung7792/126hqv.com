@@ -124,8 +124,11 @@
                     <?php endif; ?>
                     <div class="row flex-column-reverse flex-md-row">
                         <div class="col-md-6 text-center">
+                            <?php if($invoice['status'] == 2): ?>
+                            <p><b>Chủ trọ:</p>
                             <img src="<?php echo base_url('uploads/general/my-signature-1.png') ?>" alt="" style="max-height:120px">
                             <p><b>Phạm Việt Hưng</b></p>
+                            <?php endif; ?>
                         </div>
                         <div class="col-md-6">
                             <table class="table borderless">
