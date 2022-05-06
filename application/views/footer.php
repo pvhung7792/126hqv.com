@@ -59,6 +59,10 @@
     $("#example1").DataTable({
       "responsive": true, "lengthChange": false, "autoWidth": false,
       "order": [],
+      "columnDefs": [ 
+        { "targets": 'no-sort', "orderable": false }
+      ],
+      "pageLength": 11,
       "buttons": [
         {
           extend: 'copy',

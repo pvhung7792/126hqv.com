@@ -39,7 +39,7 @@
                       <th>Thời hạn</th>
                       <th>Ngày bắt đầu</th>
                       <th>Ngày hết hạn</th>
-                      <th>Hành động</th>
+                      <th class="no-sort">Hành động</th>
                     </tr>
                   </thead>
                   <tbody>

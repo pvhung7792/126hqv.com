@@ -105,7 +105,7 @@
                       <th>Thời gian</th>
                       <th>Tổng tiền</th>
                       <th>Trạng thái thanh toán</th>
-                      <th>Hành động</th>
+                      <th class="no-sort">Hành động</th>
                     </tr>
                   </thead>
                   <tbody>

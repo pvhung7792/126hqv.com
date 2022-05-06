@@ -36,7 +36,7 @@
                     <th>#</th>
                     <th>Tên</th>
                     <th>Số điện thoại</th>
-                    <th>Hành động</th>
+                    <th class="no-sort">Hành động</th>
                   </tr>
                   </thead>
                   <tbody>
