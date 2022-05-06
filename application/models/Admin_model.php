@@ -533,4 +533,13 @@ class Admin_model extends CI_Model
             return false;
         }
     }
+
+    function get_all_invoice()
+    {
+        $this->db->select('invoices.*, rooms.name as room_name')
+        ->from('invoices')
+        ->join('rooms', 'rooms.id = invoices.room_id')
+        ->order_by('invoices.year DESC')->order_by('invoices.month DESC')->order_by('room_name ASC');
+        return $this->db->get();
+    }
 }

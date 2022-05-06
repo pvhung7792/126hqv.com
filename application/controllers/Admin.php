@@ -335,6 +335,18 @@ class Admin extends CI_Controller {
         redirect('admin/contract_and_invoice/'.$contract_id, 'refresh');
     }
 
+    public function invoice_status_update($invoice_id, $status)
+    {
+        $this->admin_model->update_invoice_status($invoice_id, $status);
+        redirect('admin/invoices', 'refresh');
+    }
+
+    public function invoice_delete($invoice_id)
+    {
+        $this->admin_model->delete_invoice($invoice_id);
+        redirect('admin/invoices', 'refresh');
+    }
+
     public function profile()
     {
         $page_data['admin_info'] = $this->admin_model->get_admin_by_id($this->session->userdata('user_id'))->row_array();
@@ -357,5 +369,13 @@ class Admin extends CI_Controller {
             redirect('admin/change_password');
         }
         redirect('home/logout');
+    }
+
+    public function invoices()
+    {
+        $page_data['invoices'] = $this->admin_model->get_all_invoice()->result_array();
+        $page_data['page_name'] = 'invoices';
+        $page_data['page_title'] = 'invoices';
+        $this->load->view('index', $page_data);
     }
 }
