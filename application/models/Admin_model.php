@@ -104,7 +104,7 @@ class Admin_model extends CI_Model
 
     function change_password($user_id)
     {
-        $data['password'] = sha1(html_escape($this->input->post('password')));;
+        $data['password'] = sha1(html_escape($this->input->post('password')));
         $this->db->where('id', $user_id);
         $this->db->update('users', $data);
     }

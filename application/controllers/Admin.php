@@ -85,8 +85,8 @@ class Admin extends CI_Controller {
             $this->load->view('index', $page_data);
         }elseif($action == 'password'){
             $page_data['user_info'] = $this->admin_model->get_user_by_id($user_id)->row_array();
-            $page_data['page_name'] = 'admin_password';
-            $page_data['page_title'] = 'admin_password';
+            $page_data['page_name'] = 'password';
+            $page_data['page_title'] = 'password';
             $this->load->view('index', $page_data);
         }
     }
