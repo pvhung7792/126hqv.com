@@ -132,6 +132,14 @@
                         </div>
                     </div>
                     <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="discount">Tiền cộng thêm</label>
+                                <input type="number" class="form-control" name="add" id="add" value=0>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label for="note">Ghi chú</label>

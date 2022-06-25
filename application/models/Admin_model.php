@@ -433,8 +433,12 @@ class Admin_model extends CI_Model
     {
         $data = $this->input->post();
         $data['contract_id'] = $contract_id;
-        $data['total'] = $data['room'] + $data['electrical'] + $data['water'] - $data['discount'];
+        $data['total'] = $data['room'] + $data['electrical'] + $data['water'] - $data['discount'] + $data['add'];
         $this->db->insert('invoices', $data);
+        $invoice_id = $this->db->insert_id();
+        $token = base64_encode(json_encode(array('invoice_id' => $invoice_id, 'key' => time())));
+        $this->db->where('id', $invoice_id);
+        $this->db->update('invoices', array('token' => $token));
     }
 
     function get_invoice($contract_id)
@@ -452,7 +456,8 @@ class Admin_model extends CI_Model
         $invoice = $this->get_invoice_by_id($invoice_id)->row_array();
         $data['note'] = $this->input->post('note');
         $data['discount'] = $this->input->post('discount');
-        $data['total'] = $invoice['room'] + $invoice['electrical'] + $invoice['water'] - $data['discount'];
+        $data['add'] = $this->input->post('add');
+        $data['total'] = $invoice['room'] + $invoice['electrical'] + $invoice['water'] - $data['discount'] + $data['add'];
         $this->db->where('id', $invoice_id);
         $this->db->update('invoices', $data);
     }

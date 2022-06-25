@@ -151,6 +151,12 @@
                                         <td class="float-right"><?php echo format_price($invoice['discount']) ?></td>
                                     </tr>
                                     <?php endif; ?>
+                                    <?php if($invoice['add'] > 0): ?>
+                                    <tr>
+                                        <th>Tiền cộng thêm</th>
+                                        <td class="float-right"><?php echo format_price($invoice['add']) ?></td>
+                                    </tr>
+                                    <?php endif; ?>
                                     <tr>
                                         <th>Tổng</th>
                                         <td class="float-right"><?php echo format_price($invoice['total']) ?></td>
@@ -160,6 +166,19 @@
                         </div>
                     </div>
                   </div>
+                  <?php if ($this->input->get('token')): ?>
+                <div class="card-footer">
+                    <?php if($invoice['status'] == 0): ?>
+                    <a href="<?php echo base_url('home/confirm_payment/?token='.$this->input->get('token')) ?>" class="btn btn-success">Yêu cầu xác nhận thanh toán</a>
+                    <?php endif; ?>
+                    <?php if($invoice['status'] == 1): ?>
+                    <a href="<?php echo base_url('home/cancel_confirm_payment/?token='.$this->input->get('token')) ?>" class="btn btn-danger">Hủy yêu cầu xác nhận thanh toán</a>
+                    <?php endif; ?>
+                    <?php if($invoice['status'] == 2): ?>
+                    <a href="javascript:window.print()" class="btn btn-primary d-print-none"><i class="mdi mdi-printer"></i> In hóa đơn</a>
+                    <?php endif; ?>
+                </div>
+                        <?php else: ?>
                 <div class="card-footer">
                     <?php if($invoice['status'] == 0): ?>
                     <a href="<?php echo base_url('user/confirm_payment/'.$invoice['id']) ?>" class="btn btn-success">Yêu cầu xác nhận thanh toán</a>
@@ -171,6 +190,7 @@
                     <a href="javascript:window.print()" class="btn btn-primary d-print-none"><i class="mdi mdi-printer"></i> In hóa đơn</a>
                     <?php endif; ?>
                 </div>
+                <?php endif; ?>
             </div>
             <?php if($invoice['status'] == 0): ?>
             <div class="card card-primary">

@@ -10,16 +10,18 @@
 <body class="sidebar-mini">
     
 <?php
-    if($this->session->userdata('is_login') == 1):
+    if($this->session->userdata('is_login') == 1  || $this->input->get('token')):
     if($this->session->userdata('user_role') == 1){
         $role = 'admin';
     }
-    if($this->session->userdata('user_role') == 2){
+    if($this->session->userdata('user_role') == 2 || $this->input->get('token')){
         $role = 'user';
     }
 ?>  <div class="wrapper">
+        <?php if (!$this->input->get('token')) : ?>
         <?php include 'header.php' ?>
         <?php include $role.'/'.'navigation.php' ?>
+        <?php endif; ?>
                     <!-- BEGIN PlACE PAGE CONTENT HERE -->
         <?php include $role.'/'.$page_name.'.php';?>
                     <!-- END PLACE PAGE CONTENT HERE -->

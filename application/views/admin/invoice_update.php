@@ -117,6 +117,14 @@
                         </div>
                     </div>
                     <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="discount">Tiền cộng thêm</label>
+                                <input type="number" class="form-control" name="add" id="add" value="<?php echo $invoice['add']; ?>">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label for="note">Ghi chú</label>
@@ -124,6 +132,17 @@
                             </div>
                         </div>
                     </div>
+                    <?php if ($invoice['token']) : ?>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="discount">Link</label>
+                                <p id="detail_url"><?php echo base_url('home/invoice_detail?token='.$invoice['token']) ?></p>
+                                <button type="button" class="btn btn-warning text-white" onclick="myFunction()">Copy url</button>
+                            </div>
+                        </div>
+                    </div>
+                    <?php endif; ?>
                     <div class="row">
                         <div class="col-md-6"></div>
                         <div class="col-md-6">
@@ -147,6 +166,12 @@
                                         <td class="float-right"><?php echo format_price($invoice['discount']) ?></td>
                                     </tr>
                                     <?php endif; ?>
+                                    <?php if($invoice['add'] > 0): ?>
+                                    <tr>
+                                        <th>Tiền cộng thêm</th>
+                                        <td class="float-right"><?php echo format_price($invoice['add']) ?></td>
+                                    </tr>
+                                    <?php endif; ?>
                                     <tr>
                                         <th>Tổng</th>
                                         <td class="float-right"><?php echo format_price($invoice['total']) ?></td>
@@ -168,3 +193,11 @@
       </div>
     </section>
   </div>
+
+<script>
+function myFunction() {
+    var copyText = document.getElementById("detail_url");
+    navigator.clipboard.writeText(copyText.textContent);
+    toastr.success('Url copied!')
+}
+</script>
