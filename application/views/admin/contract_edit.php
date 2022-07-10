@@ -62,7 +62,7 @@
                   </div>
                   <div class="form-group">
                     <label for="note">Ghi chú</label>
-                    <textarea name="note" id="note" class="form-control" cols="30" rows="5" value="<?php echo $contract['note'] ?>"></textarea>
+                    <textarea name="note" id="note" class="form-control" cols="30" rows="5"><?php echo $contract['note'] ?></textarea>
                   </div>
                   <div class="row">
                     <div class="col-md-6 col-sm-6">
