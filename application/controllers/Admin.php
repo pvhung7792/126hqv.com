@@ -244,7 +244,15 @@ class Admin extends CI_Controller {
         }elseif($action == 'update'){
             $page_data['month'] = $month;
             $page_data['year'] = $year;
+            if ($month == 1) {
+                $last_month = 12;
+                $last_year = $year - 1;
+            } else {
+                $last_month = $month - 1;
+                $last_year = $year;
+            }
             $page_data['rooms'] = $this->admin_model->get_room_electrical($month, $year)->result_array();
+            $page_data['last_month'] = $this->admin_model->get_room_electrical($last_month, $last_year)->result_array() ?? [];
             $page_data['page_name'] = 'electrical_edit';
             $page_data['page_title'] = 'electrical_edit';
             $this->load->view('index', $page_data);
@@ -279,7 +287,15 @@ class Admin extends CI_Controller {
         }elseif($action == 'update'){
             $page_data['month'] = $month;
             $page_data['year'] = $year;
+            if ($month == 1) {
+                $last_month = 12;
+                $last_year = $year - 1;
+            } else {
+                $last_month = $month - 1;
+                $last_year = $year;
+            }
             $page_data['rooms'] = $this->admin_model->get_room_water($month, $year)->result_array();
+            $page_data['last_month'] = $this->admin_model->get_room_water($last_month, $last_year)->result_array() ?? [];
             $page_data['page_name'] = 'water_edit';
             $page_data['page_title'] = 'water_edit';
             $this->load->view('index', $page_data);

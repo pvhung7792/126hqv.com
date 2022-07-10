@@ -65,6 +65,44 @@
               </form>
             </div>
 
+            <?php 
+            if ($last_month):
+              $total = 0;  
+            ?>
+            <div class="card card-primary">
+              <div class="card-header">
+                <h3 class="card-title">Điện sử dụng</h3>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                    <?php 
+                    foreach($rooms as $key => $room):
+                      $elect_used = $room['value'] - $last_month[$key]['value'];
+                      $total += $elect_used;
+                    ?>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="value-<?php echo $room['id']; ?>">Phòng <?php echo $room['name']; ?></label>
+                            <input type="number" readonly class="form-control" value="<?php echo $elect_used ; ?>">
+                        </div>
+                    </div>
+                    <?php endforeach; ?>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="total">Tổng:</label>
+                            <input type="number" readonly class="form-control" value="<?php echo $total ; ?>" >
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="total">Tổng tiền:</label>
+                            <p><?php echo format_price($total * get_setting('electrical_price')) ; ?></p>
+                        </div>
+                    </div>
+                </div>
+              </div>
+            </div>
+            <?php endif; ?>
           </div>
         </div>
         <!-- /.row -->
