@@ -81,6 +81,7 @@ class Home extends CI_Controller {
 				$room_name = $this->admin_model->get_room_by_id($invoice_info['room_id'])->row('name');
 				$page_data['invoice'] = $invoice_info;
 				$page_data['page_title'] = 'Hóa đơn phòng '.$room_name. ' tháng '.$invoice_info['month'].' năm '.$invoice_info['year'];
+				$page_data['room_name'] = $room_name;
 				$page_data['page_name'] = 'invoice_detail';
 				$this->load->view('index', $page_data);
 			}
