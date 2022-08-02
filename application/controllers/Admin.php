@@ -307,6 +307,7 @@ class Admin extends CI_Controller {
         if($action == 'create'){
             $contract = $this->admin_model->get_contract_by_id($param1)->row_array();
             $page_data['room'] = $this->admin_model->get_room_by_id($contract['room_id'])->row_array();
+            $page_data['rooms'] = $this->admin_model->get_all_room()->result_array();
             $page_data['contract'] = $contract;
             $page_data['page_name'] = 'invoice_add';
             $page_data['page_title'] = 'invoice_add';
@@ -334,7 +335,11 @@ class Admin extends CI_Controller {
     public function invoice($action = '', $param1 = '', $param2 = '')
     {
         if($action == 'add'){
+            $data = $this->input->post();
             $this->admin_model->add_invoice($param1);
+            if (isset($data['submit']) && $data['submit'] == 'go_back') {
+                redirect('admin/invoices', 'refresh');
+            }
             redirect('admin/contract_and_invoice/'.$param1, 'refresh');
         }elseif($action == 'edit'){
             $this->admin_model->edit_invoice($param2);
@@ -392,6 +397,24 @@ class Admin extends CI_Controller {
         $page_data['invoices'] = $this->admin_model->get_all_invoice()->result_array();
         $page_data['page_name'] = 'invoices';
         $page_data['page_title'] = 'invoices';
+        $this->load->view('index', $page_data);
+    }
+
+    public function create_invoice()
+    {
+        $page_data['rooms'] = $this->db->select('rooms.*')->join('contracts', 'rooms.id = contracts.room_id and contracts.status = 1')->order_by('rooms.name asc')->get('rooms')->result_array();
+        $page_data['page_name'] = 'invoice_create';
+        $page_data['page_title'] = 'invoice_create';
+        $this->load->view('index', $page_data);
+    }
+
+    public function invoice_create()
+    {
+        $data = $this->input->post();
+        $contract_id = $this->db->where('room_id', $data['room_id'])->where('status', 1)->get('contracts')->row('id');
+        $page_data['invoice_data'] = $this->admin_model->preview_invoice($contract_id);
+        $page_data['page_name'] = 'invoice_preview';
+        $page_data['page_title'] = 'invoice_preview';
         $this->load->view('index', $page_data);
     }
 }

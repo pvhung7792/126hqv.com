@@ -153,6 +153,7 @@
                 <div class="card-footer">
                   <button type="submit" class="btn btn-primary">Xác nhận</button>
                   <a href="<?php echo base_url('admin/contract_and_invoice/'.$invoice_data['contract_id']) ?>" class="btn btn-danger">Hủy</a>
+                  <button type="submit" name="submit" value="go_back" class="btn btn-success">Tạo và đến danh sách hóa đơn</button>
                 </div>
               </form>
             </div>

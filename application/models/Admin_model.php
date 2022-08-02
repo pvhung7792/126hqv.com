@@ -433,6 +433,9 @@ class Admin_model extends CI_Model
     {
         $data = $this->input->post();
         $data['contract_id'] = $contract_id;
+        if ($data['submit']) {
+            unset($data['submit']);
+        }
         $data['total'] = $data['room'] + $data['electrical'] + $data['water'] - $data['discount'] + $data['add'];
         $this->db->insert('invoices', $data);
         $invoice_id = $this->db->insert_id();
