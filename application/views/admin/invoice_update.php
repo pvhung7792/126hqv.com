@@ -137,7 +137,7 @@
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label for="discount">Link</label>
-                                <p id="detail_url"><a href="<?php echo base_url('home/invoice_detail?token='.$invoice['token']) ?>"><?php echo "Hóa đơn tiền phòng {$this->admin_model->get_room_by_id($invoice['room_id'])->row('name')} tháng {$invoice['month']}"; ?></a></p>
+                                <p id="detail_url"><?php echo base_url('home/invoice_detail?token='.$invoice['token']) ?></p>
                                 <button type="button" class="btn btn-warning text-white" onclick="myFunction()">Copy url</button>
                             </div>
                         </div>
