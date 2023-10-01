@@ -336,7 +336,7 @@ class Admin extends CI_Controller {
     {
         if($action == 'add'){
             $data = $this->input->post();
-            $this->admin_model->add_invoice($param1);
+            $this->admin_model->add_invoice($param1, $data);
             if (isset($data['submit']) && $data['submit'] == 'go_back') {
                 redirect('admin/invoices', 'refresh');
             }
@@ -416,5 +416,26 @@ class Admin extends CI_Controller {
         $page_data['page_name'] = 'invoice_preview';
         $page_data['page_title'] = 'invoice_preview';
         $this->load->view('index', $page_data);
+    }
+
+    public function create_invoice_all()
+    {
+        $page_data['page_name'] = 'invoice_create_all';
+        $page_data['page_title'] = 'invoice_create_all';
+        $this->load->view('index', $page_data);
+    }
+
+    public function invoice_create_all()
+    {
+        $date_time = $this->input->post();
+        $contract_list = $this->db->where('status', 1)->get('contracts')->result_array();
+        foreach ($contract_list as $contract) {
+            $data = $this->admin_model->get_invoice_data($contract, $date_time);
+            // var_dump($data);
+            if ($data != false) {
+                $this->admin_model->add_invoice($contract['id'], $data);
+            }
+        }
+        redirect('admin/invoices');
     }
 }

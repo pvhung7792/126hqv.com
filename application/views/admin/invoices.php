@@ -21,6 +21,7 @@
             <div class="card">
               <div class="card-header">
                 <a href="<?php echo base_url('admin/create_invoice') ?>" class="btn btn-success">Tạo hóa đơn</a>
+                <a href="<?php echo base_url('admin/create_invoice_all') ?>" class="btn btn-primary">Tạo tất cả hóa đơn của tháng</a>
               </div>
               <div class="card-body">
                 <table id="example1" class="table table-bordered table-striped">

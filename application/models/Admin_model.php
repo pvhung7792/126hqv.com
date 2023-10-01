@@ -429,14 +429,13 @@ class Admin_model extends CI_Model
         return $invoice_data;
     }
 
-    function add_invoice($contract_id)
+    function add_invoice($contract_id, $data)
     {
-        $data = $this->input->post();
         $data['contract_id'] = $contract_id;
-        if ($data['submit']) {
+        if (isset($data['submit'])) {
             unset($data['submit']);
         }
-        $data['total'] = $data['room'] + $data['electrical'] + $data['water'] - $data['discount'] + $data['add'];
+        $data['total'] = $data['room'] + $data['electrical'] + $data['water'] - ($data['discount'] ?? 0) + ($data['add'] ?? 0);
         $this->db->insert('invoices', $data);
         $invoice_id = $this->db->insert_id();
         $token = base64_encode(json_encode(array('invoice_id' => $invoice_id, 'key' => time())));
@@ -497,7 +496,7 @@ class Admin_model extends CI_Model
             'room_id' => $room_id
         );
         $num_electrical = $this->db->get_where('electrical', $args)->num_rows();
-        $num_water = $this->db->get_where('electrical', $args)->num_rows();
+        $num_water = $this->db->get_where('water', $args)->num_rows();
         if($num_electrical > 0 && $num_water > 0){
             return true;
         }
@@ -549,5 +548,66 @@ class Admin_model extends CI_Model
         ->join('rooms', 'rooms.id = invoices.room_id')
         ->order_by('invoices.year DESC')->order_by('invoices.month DESC')->order_by('room_name ASC');
         return $this->db->get();
+    }
+
+    function get_invoice_data($contract, $data)
+    {
+        $month = $data['month'];
+        $year = $data['year'];
+        $contract_id = $contract['id'];
+        $room_id = $contract['room_id'];
+        if(!$this->check_duplicate_invoice($month, $year, $contract_id)){
+            return false;
+        }
+        if(!$this->check_water_electrical($month, $year, $room_id)){
+            return false;
+        }
+        $contract = $this->get_contract_by_id($contract_id)->row_array();
+        $start_date = $contract['date_start'];
+        $dateValue = strtotime($start_date);
+        $contract_year = date("Y", $dateValue); 
+        $contract_month = date("n", $dateValue);
+        if($year < $contract_year){
+            return false;
+        }
+        if($year == $contract_year){
+            if($month < $contract_month){
+                return false;
+            }
+        }
+        $invoice_nums = $this->db->where('contract_id', $contract_id)->get('invoices')->num_rows();
+        if($invoice_nums ==  0){
+            $last_month_elec = $contract['electrical'];
+            $last_month_water = $contract['water'];
+        }else{
+            $args = array(
+                'month' => $month - 1,
+                'year' => $year,
+                'room_id' => $contract['room_id']
+            );
+
+            if($month == 1){
+                $args['month'] = 12;
+                $args['year'] = $year - 1;
+            }
+            $last_month_elec = $this->db->get_where('electrical', $args)->row('value');
+            $last_month_water = $this->db->get_where('water', $args)->row('value');
+        }
+        $this_month_elec = $this->get_electrical_by_date_and_room($month, $year, $room_id)->row('value');
+        $this_month_water = $this->get_water_by_date_and_room($month, $year, $room_id)->row('value');
+        $invoice_data = array(
+            'month' => $month,
+            'year' => $year,
+            'room_id' => $room_id,
+            'contract_id' => $contract_id,
+            'room' => $contract['price'],
+            'pre_elec' => $last_month_elec,
+            'pre_water' => $last_month_water,
+            'this_elec' => $this_month_elec,
+            'this_water' => $this_month_water,
+            'electrical' => ($this_month_elec - $last_month_elec) * get_setting('electrical_price'),
+            'water' => ($this_month_water - $last_month_water) * get_setting('water_price')
+        );
+        return $invoice_data;
     }
 }
