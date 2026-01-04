@@ -201,9 +201,9 @@
                     <div class="row">
                         <div class="col-md-12">
                             <b>Hình thức: Chuyển khoản</b>
-                            <p>Ngân hàng: <b>ACB</b></p>
-                            <p>Số tài khoản: <b>22130147</b></p>
-                            <p>Chủ tài khoản: <b>PHAM VIET HUNG</b></p>
+                            <p>Ngân hàng: <b><?php echo get_setting('bank_name'); ?></b></p>
+                            <p>Số tài khoản: <b><?php echo get_setting('bank_number'); ?></b></p>
+                            <p>Chủ tài khoản: <b><?php echo get_setting('bank_owner'); ?></b></p>
                             <p>Nội dung: <b><?php echo 'P'.(isset($_GET['token'])?$room_name : $this->user_model->get_user_room()).' T'.$invoice['month'] ?></b></p>
                             <p>Sau khi chuyển khoản, ấn vào nút <b>"Yêu cầu xác nhận thanh toán"</b> để admin xác minh thanh toán.</p>
                         </div>

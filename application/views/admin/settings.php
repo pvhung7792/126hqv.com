@@ -40,6 +40,18 @@
                     <label for="email">Giá nước(đ/m3)</label>
                     <input type="number" class="form-control" id="water_price" name="water_price" value="<?php echo get_setting('water_price'); ?>">
                   </div>
+                  <div class="form-group">
+                    <label for="bank_name">Tên ngân hàng</label>
+                    <input type="text" class="form-control" id="bank_name" name="bank_name" value="<?php echo get_setting('bank_name'); ?>">
+                  </div>
+                  <div class="form-group">
+                    <label for="bank_number">Số tài khoản</label>
+                    <input type="text" class="form-control" id="bank_number" name="bank_number" value="<?php echo get_setting('bank_number'); ?>">
+                  </div>
+                  <div class="form-group">
+                    <label for="bank_owner">Chủ tài khoản</label>
+                    <input type="text" class="form-control" id="bank_owner" name="bank_owner" value="<?php echo get_setting('bank_owner'); ?>">
+                  </div>
                 </div>
                 <div class="card-footer">
                   <button type="submit" class="btn btn-primary">Cập nhật</button>
