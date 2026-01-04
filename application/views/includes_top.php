@@ -18,3 +18,28 @@
   <link rel="stylesheet" href="<?php echo base_url('assets/daterangepicker/daterangepicker.css') ?>">
   <!-- summernote -->
   <link rel="stylesheet" href="<?php echo base_url('assets/summernote/summernote-bs4.min.css') ?>">
+
+  <!-- DataTables -->
+  <link rel="stylesheet" href="<?php echo base_url('assets/datatables-bs4/css/dataTables.bootstrap4.min.css') ?>">
+  <link rel="stylesheet" href="<?php echo base_url('assets/datatables-responsive/css/responsive.bootstrap4.min.css') ?>">
+  <link rel="stylesheet" href="<?php echo base_url('assets/datatables-buttons/css/buttons.bootstrap4.min.css') ?>">
+  <!-- Theme style -->
+  <link rel="stylesheet" href="<?php echo base_url('assets/toastr/toastr.min.css') ?>">
+
+  <style>
+  .borderless td, .borderless th {
+    border: none;
+  }
+  @media print {
+    .d-print-none {
+      display: none !important; 
+    }
+    
+    #invoice {
+      max-width: 100%;
+      margin: 0;
+      flex: unset;
+    }
+  }
+  </style>
+  

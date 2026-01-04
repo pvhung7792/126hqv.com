@@ -1,0 +1,111 @@
+<div class="wrapper">
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+          </div>
+          <div class="col-sm-6">
+          <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="<?php echo base_url('admin/contract')  ?>">Admin</a></li>
+              <li class="breadcrumb-item active">tạo hợp đồng</li>
+            </ol>
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <!-- left column -->
+          <div class="col-md-6 offset-md-3">
+            <!-- general form elements -->
+            <div class="card card-primary">
+              <div class="card-header">
+                <h3 class="card-title">Thêm hợp đồng</h3>
+              </div>
+              <!-- /.card-header -->
+              <!-- form start -->
+              <form action="<?php echo base_url('admin/contract/add') ?>" method="post">
+                <div class="card-body">
+                  <div class="form-group">
+                    <label for="room">Phòng</label>
+                    <select class="form-control" name="room_id" id="room">
+                      <?php foreach($rooms as $room): ?>
+                      <option value="<?php echo $room['id'] ?>"><?php echo $room['name'] ?></option>
+                      <?php endforeach; ?>
+                    </select>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="price">Giá/tháng</label>
+                        <input type="number" class="form-control" name="price" id="price" required>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="duration">Thời hạn</label>
+                        <select class="form-control" name="duration" id="duration">
+                          <option value="3">3 tháng</option>
+                          <option value="6">6 tháng</option>
+                          <option value="9">9 tháng</option>
+                          <option value="12">12 tháng</option>
+                          <option value="16">16 tháng</option>
+                          <option value="24">24 tháng</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="note">Ghi chú</label>
+                    <textarea name="note" id="note" class="form-control" cols="30" rows="5"></textarea>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="electrical">Số điện bàn giao</label>
+                        <input type="number" class="form-control" name="electrical" id="electrical" required>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="water">Số nước bàn giao</label>
+                        <input type="number" class="form-control" name="water" id="water" required>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="date_start">Ngày bắt đầu</label>
+                        <input type="date" class="form-control" name="date_start" id="date_start">
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="date_end">Ngày hết hạn</label>
+                        <input type="date" class="form-control" name="date_end" id="date_end">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- /.card-body -->
+
+                <div class="card-footer">
+                  <button type="submit" class="btn btn-primary">Thêm</button>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+        <!-- /.row -->
+      </div><!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+  </div>

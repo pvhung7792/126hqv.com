@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>Đăng nhập</title>
   <!-- font awesome 5 -->
   <link rel="stylesheet" href="<?php echo base_url() . 'assets/css/bootstrap.min.css'; ?>">
 
@@ -26,17 +26,13 @@
         </form>
 
         <!-- Remind Passowrd -->
-        <div id="formFooter">
-          <a class="underlineHover" href="<?php echo base_url('login/forgot_password') ?>">Quên mật khẩu</a>
-        </div>
-
       </div>
     </div>
   </div>
 
-<script src="<?php echo base_url() . 'assets/js/main.js'; ?>"></script>
-<script src="<?php echo base_url() . 'assets/js/custom.js'; ?>"></script>
+<script src="<?php echo base_url('assets/jquery/jquery.min.js') ?>"></script>
 <script src="<?php echo base_url() . 'assets/js/toastr.min.js'; ?>"></script>
+<script src="<?php echo base_url('assets/sweetalert2/sweetalert2.min.js') ?>"></script>
 
 <?php if ($this->session->flashdata('flash_message') != "") : ?>
 

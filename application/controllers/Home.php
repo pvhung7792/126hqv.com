@@ -44,7 +44,9 @@ class Home extends CI_Controller {
 	{
 		$this->session->unset_userdata('user_role');
 		$this->session->unset_userdata('is_login');
-		$this->login();
+		$this->session->unset_userdata('user_id');
+		$this->session->unset_userdata('room_id');
+		redirect('home', 'refresh');
 	}
 
 	public function validate()
@@ -56,12 +58,71 @@ class Home extends CI_Controller {
 		}
 		$this->session->set_flashdata('flash_message', 'đăng nhập thành công');
 		$this->session->set_userdata('is_login', 1);
+		$this->session->set_userdata('user_id', $user['id']);
 		$this->session->set_userdata('user_role', $user['role_id']);
+		$this->session->set_userdata('room_id', $user['room_id']);
 		if($user['role_id'] == 1){
 			redirect('admin', 'refresh');
 		}elseif($user['role_id'] == 2){
 			redirect('user', 'refresh');
 		}
-	
 	}
+
+	public function invoice_detail()
+	{
+		$token = $this->input->get('token');
+		$data = json_decode(base64_decode($token), true);
+		if ($data && $data['invoice_id']) {
+			$invoice_id = $data['invoice_id'];
+			$this->db->where('id', $invoice_id);
+			$this->db->where('token', $token);
+			$invoice_info = $this->db->get('invoices')->row_array();
+			if ($invoice_info) {
+				$room_name = $this->admin_model->get_room_by_id($invoice_info['room_id'])->row('name');
+				$page_data['invoice'] = $invoice_info;
+				$page_data['page_title'] = 'Hóa đơn phòng '.$room_name. ' tháng '.$invoice_info['month'].' năm '.$invoice_info['year'];
+				$page_data['room_name'] = $room_name;
+				$page_data['page_name'] = 'invoice_detail';
+				$this->load->view('index', $page_data);
+			}
+		} else {
+			redirect('home', 'refresh');
+		}
+	}
+
+	public function confirm_payment()
+    {
+		$token = $this->input->get('token');
+		$data = json_decode(base64_decode($token), true);
+		if ($data && $data['invoice_id']) {
+			$invoice_id = $data['invoice_id'];
+			$this->db->where('id', $invoice_id);
+			$this->db->where('token', $token);
+			$invoice_info = $this->db->get('invoices')->row_array();
+			if ($invoice_info) {
+				$this->user_model->confirm_payment($invoice_id);
+				$this->session->set_flashdata('success', 'Gửi yêu cầu thành công!');
+				redirect(base_url('home/invoice_detail?token='.$token));
+			} 
+		}
+		redirect('home', 'refresh');
+    }
+
+    public function cancel_confirm_payment()
+    {
+		$token = $this->input->get('token');
+		$data = json_decode(base64_decode($token), true);
+		if ($data && $data['invoice_id']) {
+			$invoice_id = $data['invoice_id'];
+			$this->db->where('id', $invoice_id);
+			$this->db->where('token', $token);
+			$invoice_info = $this->db->get('invoices')->row_array();
+			if ($invoice_info) {
+				$this->user_model->cancel_confirm_payment($invoice_id);
+				$this->session->set_flashdata('success', 'Đã hủy yêu cầu!');
+				redirect(base_url('home/invoice_detail?token='.$token));
+			}
+		}
+		redirect('home', 'refresh');
+    }
 }
